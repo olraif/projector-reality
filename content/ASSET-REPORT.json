@@ -1,0 +1,290 @@
+[
+  {
+    "id": "home-comfort",
+    "path": "collections/home-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 554222,
+    "sha256": "94f85d0bd80fd58224c545b6b3b3b9a524d8dae3f3bcfed9a3821dc7453b22f4"
+  },
+  {
+    "id": "home-space",
+    "path": "collections/home-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 612028,
+    "sha256": "18c7c58912092aae3409594ae0be6f3ad16c3f5755e46b0a3755dbb3966b69ac"
+  },
+  {
+    "id": "home-scale",
+    "path": "collections/home-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 589006,
+    "sha256": "b2f78992890a8f85aa04620fcb1e012edadf0b86b4efc823b8edfca4890f08dc"
+  },
+  {
+    "id": "family-comfort",
+    "path": "collections/family-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 626126,
+    "sha256": "54638318f5b7a4b7168ec2424434d24cbd7f7eb22a19c94a3fd9d144079068f2"
+  },
+  {
+    "id": "family-space",
+    "path": "collections/family-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 613658,
+    "sha256": "e1495da4d1aa0667def7374d0f6d782b2e33f4a752b927527c6e0e60c4f23cd0"
+  },
+  {
+    "id": "family-scale",
+    "path": "collections/family-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 670576,
+    "sha256": "8b7cff1351e00073a0e3795ba0ed379bd68d8acb3d88c721f1171160a26b718e"
+  },
+  {
+    "id": "mission-comfort",
+    "path": "collections/mission-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 532484,
+    "sha256": "dfbffcdaf9ab13e9b04e9193716bca2ec13839a43a54468f852dd0627e24478a"
+  },
+  {
+    "id": "mission-space",
+    "path": "collections/mission-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 475980,
+    "sha256": "287124b10ae804832bc06f55db86a50d3c35cd009fc1ecb5933fb0530656c1e1"
+  },
+  {
+    "id": "mission-scale",
+    "path": "collections/mission-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 503182,
+    "sha256": "67bc182f4561e14cff7bd8ab143ca9fb53249813b4b6ba64a55af17a95f44603"
+  },
+  {
+    "id": "purpose-comfort",
+    "path": "collections/purpose-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 601228,
+    "sha256": "bb91e7c16f7ce77e7a2346963731d12c9d3ddf1b6caede68d4c908836d83c23f"
+  },
+  {
+    "id": "purpose-space",
+    "path": "collections/purpose-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 639488,
+    "sha256": "002793ef42c0d35e999a9433fcf08853b4ebaa980c94b455a9c7d2b8457961a5"
+  },
+  {
+    "id": "purpose-scale",
+    "path": "collections/purpose-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 663100,
+    "sha256": "6b49cf2d25b50a1154ba8bb989febdc076893cc9caf8f1caae31dc0a0d09ccef"
+  },
+  {
+    "id": "health-comfort",
+    "path": "collections/health-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 642342,
+    "sha256": "7b8532951b814c7997cd55fafe06b861392d3706461fe1507655be20b9903b4e"
+  },
+  {
+    "id": "health-space",
+    "path": "collections/health-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 598488,
+    "sha256": "99a6fd8ed8aa47cf5c710e28ee21050ab4c00db839d08cc8299a3fa5e1d0b3c2"
+  },
+  {
+    "id": "health-scale",
+    "path": "collections/health-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 587740,
+    "sha256": "59b8644345dd2d52df9cdc61e02bf287af60eb4c5c3bffb009e1b7e0aa57a538"
+  },
+  {
+    "id": "appearance-comfort",
+    "path": "collections/appearance-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 522842,
+    "sha256": "bd650b73644430645b263224e24049adbea461a3f2d631093e83ccc11429b9e7"
+  },
+  {
+    "id": "appearance-space",
+    "path": "collections/appearance-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 525984,
+    "sha256": "4839ecb3d1fe085b863f49fd5a209d016e32f2dacb0e152ff2c9854e3c6e3b9b"
+  },
+  {
+    "id": "appearance-scale",
+    "path": "collections/appearance-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 529924,
+    "sha256": "80492152c97ece6ea2d0f2cb74726bef6c0ca61bd5b0d8f20a81a5c1c85c5bc9"
+  },
+  {
+    "id": "transurfing-comfort",
+    "path": "collections/transurfing-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 602984,
+    "sha256": "c78570732d87dcb9bee1bd92c8f973ba165ee87ff650af78d39a52b388ca183a"
+  },
+  {
+    "id": "transurfing-space",
+    "path": "collections/transurfing-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 601924,
+    "sha256": "b1f9146bb290ec93f1f0e36f9127e181fa69febe5919200fa6c9300e63724871"
+  },
+  {
+    "id": "transurfing-scale",
+    "path": "collections/transurfing-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 635194,
+    "sha256": "d6e3302ed935df8798eb4e64e3a989a47710d6e0090ce92a8f9f1192cb834339"
+  },
+  {
+    "id": "learning-comfort",
+    "path": "collections/learning-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 518200,
+    "sha256": "345fe4663753e88fe8b9469f911e62a2f52f49c109015b57448188221c7b9116"
+  },
+  {
+    "id": "learning-space",
+    "path": "collections/learning-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 481576,
+    "sha256": "744a5a85583567da38d9d859ad8cae53bf6cbab40dac3ebd10b0ab6ead909e45"
+  },
+  {
+    "id": "learning-scale",
+    "path": "collections/learning-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 428388,
+    "sha256": "8a14c5b92e523848b78b2a514610bc662f5edfeac8ed16978bdf4e33374ca8a7"
+  },
+  {
+    "id": "strength-comfort",
+    "path": "collections/strength-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 553754,
+    "sha256": "b4e1721a4935aa2bd78246903750e0bf00e5f9441fe52b56f038839cffc3cfa9"
+  },
+  {
+    "id": "strength-space",
+    "path": "collections/strength-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 530804,
+    "sha256": "8211ce60b376ff7cc4d85ba92d63d3be116a58050596d41a0b43e6d3e5896b16"
+  },
+  {
+    "id": "strength-scale",
+    "path": "collections/strength-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 557574,
+    "sha256": "eac471523b24389b029db87d5abcd11b19e25f97ed05b6d25aef4650e6210252"
+  },
+  {
+    "id": "creativity-comfort",
+    "path": "collections/creativity-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 595360,
+    "sha256": "fe9723dcc9fb62df90abf1285646792cfac4775c921bf371db231e171df2e825"
+  },
+  {
+    "id": "creativity-space",
+    "path": "collections/creativity-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 600672,
+    "sha256": "c04854b10827c8f14aa91caa4501f6a3ef160cc94e9af75033329b8a7d93ad03"
+  },
+  {
+    "id": "creativity-scale",
+    "path": "collections/creativity-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 559262,
+    "sha256": "76633541466e1ec99407ce565bfc5f697d8daa7fd3d542bbdd7897240da43ac8"
+  },
+  {
+    "id": "wealth-comfort",
+    "path": "collections/wealth-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 550932,
+    "sha256": "963d5af7069886e14714436bf1e4f093d246f142d83f05d4aac3c0bc4f20d26b"
+  },
+  {
+    "id": "wealth-space",
+    "path": "collections/wealth-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 550186,
+    "sha256": "df81cd0eda4c4d8f1eb2e18258fc0ce4eeef1aa254136f8ffd55e004afe50f1c"
+  },
+  {
+    "id": "wealth-scale",
+    "path": "collections/wealth-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 556572,
+    "sha256": "36e689c679e9eaa1cdfea4cf04e87e7ce6e4e1026b3627288f800981b75f238d"
+  },
+  {
+    "id": "bonuses-comfort",
+    "path": "collections/bonuses-comfort.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 600014,
+    "sha256": "bf63c0403b9a2b613e64f2f43091a0779daeac27e957d446ce16e93ef2b636b3"
+  },
+  {
+    "id": "bonuses-space",
+    "path": "collections/bonuses-space.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 647824,
+    "sha256": "e30d4b12838e01bb3caaeca4235782a6759e9a4baa2d379bcc36d8705b8853cf"
+  },
+  {
+    "id": "bonuses-scale",
+    "path": "collections/bonuses-scale.webp",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 591130,
+    "sha256": "ef55cb512f88e408855341e8142c2c0788640720700e04e4ed4adc64d1f6f365"
+  }
+]

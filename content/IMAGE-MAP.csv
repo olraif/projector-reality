@@ -1,0 +1,217 @@
+﻿scene_id,package,topic,title,sheet,column,row
+home-comfort-1,comfort,Дом,отдыхаю в своей светлой гостиной,collections/home-comfort.webp,0,0
+home-comfort-2,comfort,Дом,завтракаю на своей удобной кухне,collections/home-comfort.webp,1,0
+home-comfort-3,comfort,Дом,просыпаюсь в спокойной спальне,collections/home-comfort.webp,2,0
+home-comfort-4,comfort,Дом,провожу время среди растений у своего дома,collections/home-comfort.webp,0,1
+home-comfort-5,comfort,Дом,читаю в любимом уголке,collections/home-comfort.webp,1,1
+home-comfort-6,comfort,Дом,встречаю вечер за красиво накрытым столом,collections/home-comfort.webp,2,1
+home-space-1,space,Дом,отдыхаю в своей светлой гостиной,collections/home-space.webp,0,0
+home-space-2,space,Дом,завтракаю на своей удобной кухне,collections/home-space.webp,1,0
+home-space-3,space,Дом,просыпаюсь в спокойной спальне,collections/home-space.webp,2,0
+home-space-4,space,Дом,провожу время среди растений у своего дома,collections/home-space.webp,0,1
+home-space-5,space,Дом,читаю в любимом уголке,collections/home-space.webp,1,1
+home-space-6,space,Дом,встречаю вечер за красиво накрытым столом,collections/home-space.webp,2,1
+home-scale-1,scale,Дом,отдыхаю в своей светлой гостиной,collections/home-scale.webp,0,0
+home-scale-2,scale,Дом,завтракаю на своей удобной кухне,collections/home-scale.webp,1,0
+home-scale-3,scale,Дом,просыпаюсь в спокойной спальне,collections/home-scale.webp,2,0
+home-scale-4,scale,Дом,провожу время среди растений у своего дома,collections/home-scale.webp,0,1
+home-scale-5,scale,Дом,читаю в любимом уголке,collections/home-scale.webp,1,1
+home-scale-6,scale,Дом,встречаю вечер за красиво накрытым столом,collections/home-scale.webp,2,1
+family-comfort-1,comfort,Семья,Мы начинаем утро с тёплого общения,collections/family-comfort.webp,0,0
+family-comfort-2,comfort,Семья,Мы с близкими гуляем вместе,collections/family-comfort.webp,1,0
+family-comfort-3,comfort,Семья,Мы готовим ужин и помогаем друг другу,collections/family-comfort.webp,2,0
+family-comfort-4,comfort,Семья,У нас есть время на совместные игры,collections/family-comfort.webp,0,1
+family-comfort-5,comfort,Семья,Мы отдыхаем на природе всей семьёй,collections/family-comfort.webp,1,1
+family-comfort-6,comfort,Семья,Мы собираемся с близкими за одним столом,collections/family-comfort.webp,2,1
+family-space-1,space,Семья,Мы начинаем утро с тёплого общения,collections/family-space.webp,0,0
+family-space-2,space,Семья,Мы с близкими гуляем вместе,collections/family-space.webp,1,0
+family-space-3,space,Семья,Мы готовим ужин и помогаем друг другу,collections/family-space.webp,2,0
+family-space-4,space,Семья,У нас есть время на совместные игры,collections/family-space.webp,0,1
+family-space-5,space,Семья,Мы отдыхаем на природе всей семьёй,collections/family-space.webp,1,1
+family-space-6,space,Семья,Мы собираемся с близкими за одним столом,collections/family-space.webp,2,1
+family-scale-1,scale,Семья,Мы начинаем утро с тёплого общения,collections/family-scale.webp,0,0
+family-scale-2,scale,Семья,Мы с близкими гуляем вместе,collections/family-scale.webp,1,0
+family-scale-3,scale,Семья,Мы готовим ужин и помогаем друг другу,collections/family-scale.webp,2,0
+family-scale-4,scale,Семья,У нас есть время на совместные игры,collections/family-scale.webp,0,1
+family-scale-5,scale,Семья,Мы отдыхаем на природе всей семьёй,collections/family-scale.webp,1,1
+family-scale-6,scale,Семья,Мы собираемся с близкими за одним столом,collections/family-scale.webp,2,1
+mission-comfort-1,comfort,Моё дело / миссия,с интересом занимаюсь своим делом,collections/mission-comfort.webp,0,0
+mission-comfort-2,comfort,Моё дело / миссия,обсуждаю полезную работу с клиентами,collections/mission-comfort.webp,1,0
+mission-comfort-3,comfort,Моё дело / миссия,"создаю то, чем людям приятно пользоваться",collections/mission-comfort.webp,2,0
+mission-comfort-4,comfort,Моё дело / миссия,"работаю с людьми, которым доверяю",collections/mission-comfort.webp,0,1
+mission-comfort-5,comfort,Моё дело / миссия,уверенно представляю результат своего труда,collections/mission-comfort.webp,1,1
+mission-comfort-6,comfort,Моё дело / миссия,завершаю рабочий день с удовлетворением,collections/mission-comfort.webp,2,1
+mission-space-1,space,Моё дело / миссия,с интересом занимаюсь своим делом,collections/mission-space.webp,0,0
+mission-space-2,space,Моё дело / миссия,обсуждаю полезную работу с клиентами,collections/mission-space.webp,1,0
+mission-space-3,space,Моё дело / миссия,"создаю то, чем людям приятно пользоваться",collections/mission-space.webp,2,0
+mission-space-4,space,Моё дело / миссия,"работаю с людьми, которым доверяю",collections/mission-space.webp,0,1
+mission-space-5,space,Моё дело / миссия,уверенно представляю результат своего труда,collections/mission-space.webp,1,1
+mission-space-6,space,Моё дело / миссия,завершаю рабочий день с удовлетворением,collections/mission-space.webp,2,1
+mission-scale-1,scale,Моё дело / миссия,с интересом занимаюсь своим делом,collections/mission-scale.webp,0,0
+mission-scale-2,scale,Моё дело / миссия,обсуждаю полезную работу с клиентами,collections/mission-scale.webp,1,1
+mission-scale-3,scale,Моё дело / миссия,"создаю то, чем людям приятно пользоваться",collections/mission-scale.webp,0,1
+mission-scale-4,scale,Моё дело / миссия,"работаю с людьми, которым доверяю",collections/mission-scale.webp,2,0
+mission-scale-5,scale,Моё дело / миссия,уверенно представляю результат своего труда,collections/mission-scale.webp,1,0
+mission-scale-6,scale,Моё дело / миссия,завершаю рабочий день с удовлетворением,collections/mission-scale.webp,2,1
+purpose-comfort-1,comfort,Предназначение / поиск,"пробую занятия, которые меня привлекают",collections/purpose-comfort.webp,0,0
+purpose-comfort-2,comfort,Предназначение / поиск,"замечаю, что мне интересно создавать",collections/purpose-comfort.webp,1,0
+purpose-comfort-3,comfort,Предназначение / поиск,даю себе время понять свои желания,collections/purpose-comfort.webp,2,0
+purpose-comfort-4,comfort,Предназначение / поиск,"обсуждаю идеи с человеком, которому доверяю",collections/purpose-comfort.webp,0,1
+purpose-comfort-5,comfort,Предназначение / поиск,исследую новое с живым интересом,collections/purpose-comfort.webp,1,1
+purpose-comfort-6,comfort,Предназначение / поиск,"выбираю направление, которое подходит мне",collections/purpose-comfort.webp,2,1
+purpose-space-1,space,Предназначение / поиск,"пробую занятия, которые меня привлекают",collections/purpose-space.webp,0,0
+purpose-space-2,space,Предназначение / поиск,"замечаю, что мне интересно создавать",collections/purpose-space.webp,1,0
+purpose-space-3,space,Предназначение / поиск,даю себе время понять свои желания,collections/purpose-space.webp,2,0
+purpose-space-4,space,Предназначение / поиск,"обсуждаю идеи с человеком, которому доверяю",collections/purpose-space.webp,0,1
+purpose-space-5,space,Предназначение / поиск,исследую новое с живым интересом,collections/purpose-space.webp,1,1
+purpose-space-6,space,Предназначение / поиск,"выбираю направление, которое подходит мне",collections/purpose-space.webp,2,1
+purpose-scale-1,scale,Предназначение / поиск,"пробую занятия, которые меня привлекают",collections/purpose-scale.webp,0,0
+purpose-scale-2,scale,Предназначение / поиск,"замечаю, что мне интересно создавать",collections/purpose-scale.webp,1,0
+purpose-scale-3,scale,Предназначение / поиск,даю себе время понять свои желания,collections/purpose-scale.webp,2,0
+purpose-scale-4,scale,Предназначение / поиск,"обсуждаю идеи с человеком, которому доверяю",collections/purpose-scale.webp,0,1
+purpose-scale-5,scale,Предназначение / поиск,исследую новое с живым интересом,collections/purpose-scale.webp,1,1
+purpose-scale-6,scale,Предназначение / поиск,"выбираю направление, которое подходит мне",collections/purpose-scale.webp,2,1
+health-comfort-1,comfort,Здоровье,начинаю утро отдохнувшей,collections/health-comfort.webp,0,0
+health-comfort-2,comfort,Здоровье,с удовольствием гуляю на свежем воздухе,collections/health-comfort.webp,1,0
+health-comfort-3,comfort,Здоровье,"выбираю еду, которая подходит мне",collections/health-comfort.webp,2,0
+health-comfort-4,comfort,Здоровье,двигаюсь в удобном для себя темпе,collections/health-comfort.webp,0,1
+health-comfort-5,comfort,Здоровье,нахожу время для спокойного отдыха,collections/health-comfort.webp,1,1
+health-comfort-6,comfort,Здоровье,получаю удовольствие от движения в воде,collections/health-comfort.webp,2,1
+health-space-1,space,Здоровье,начинаю утро отдохнувшей,collections/health-space.webp,0,0
+health-space-2,space,Здоровье,с удовольствием гуляю на свежем воздухе,collections/health-space.webp,1,0
+health-space-3,space,Здоровье,"выбираю еду, которая подходит мне",collections/health-space.webp,2,0
+health-space-4,space,Здоровье,двигаюсь в удобном для себя темпе,collections/health-space.webp,0,1
+health-space-5,space,Здоровье,нахожу время для спокойного отдыха,collections/health-space.webp,1,1
+health-space-6,space,Здоровье,получаю удовольствие от движения в воде,collections/health-space.webp,2,1
+health-scale-1,scale,Здоровье,начинаю утро отдохнувшей,collections/health-scale.webp,0,0
+health-scale-2,scale,Здоровье,с удовольствием гуляю на свежем воздухе,collections/health-scale.webp,1,0
+health-scale-3,scale,Здоровье,"выбираю еду, которая подходит мне",collections/health-scale.webp,2,0
+health-scale-4,scale,Здоровье,двигаюсь в удобном для себя темпе,collections/health-scale.webp,0,1
+health-scale-5,scale,Здоровье,нахожу время для спокойного отдыха,collections/health-scale.webp,1,1
+health-scale-6,scale,Здоровье,получаю удовольствие от движения в воде,collections/health-scale.webp,2,1
+appearance-comfort-1,comfort,Внешний вид,"выбираю одежду, в которой мне удобно и красиво",collections/appearance-comfort.webp,0,0
+appearance-comfort-2,comfort,Внешний вид,выражаю свой характер через свой стиль,collections/appearance-comfort.webp,1,0
+appearance-comfort-3,comfort,Внешний вид,бережно ухаживаю за собой,collections/appearance-comfort.webp,2,0
+appearance-comfort-4,comfort,Внешний вид,смотрю на себя с доброжелательностью,collections/appearance-comfort.webp,0,1
+appearance-comfort-5,comfort,Внешний вид,"подбираю детали, которые мне нравятся",collections/appearance-comfort.webp,1,1
+appearance-comfort-6,comfort,Внешний вид,свободно и уверенно чувствую себя в своей одежде,collections/appearance-comfort.webp,2,1
+appearance-space-1,space,Внешний вид,"выбираю одежду, в которой мне удобно и красиво",collections/appearance-space.webp,0,0
+appearance-space-2,space,Внешний вид,выражаю свой характер через свой стиль,collections/appearance-space.webp,1,0
+appearance-space-3,space,Внешний вид,бережно ухаживаю за собой,collections/appearance-space.webp,2,0
+appearance-space-4,space,Внешний вид,смотрю на себя с доброжелательностью,collections/appearance-space.webp,0,1
+appearance-space-5,space,Внешний вид,"подбираю детали, которые мне нравятся",collections/appearance-space.webp,1,1
+appearance-space-6,space,Внешний вид,свободно и уверенно чувствую себя в своей одежде,collections/appearance-space.webp,2,1
+appearance-scale-1,scale,Внешний вид,"выбираю одежду, в которой мне удобно и красиво",collections/appearance-scale.webp,0,0
+appearance-scale-2,scale,Внешний вид,выражаю свой характер через свой стиль,collections/appearance-scale.webp,1,0
+appearance-scale-3,scale,Внешний вид,бережно ухаживаю за собой,collections/appearance-scale.webp,2,0
+appearance-scale-4,scale,Внешний вид,смотрю на себя с доброжелательностью,collections/appearance-scale.webp,0,1
+appearance-scale-5,scale,Внешний вид,"подбираю детали, которые мне нравятся",collections/appearance-scale.webp,1,1
+appearance-scale-6,scale,Внешний вид,свободно и уверенно чувствую себя в своей одежде,collections/appearance-scale.webp,2,1
+transurfing-comfort-1,comfort,Трансерфинг,начинаю день с внимания к себе,collections/transurfing-comfort.webp,0,0
+transurfing-comfort-2,comfort,Трансерфинг,замечаю свои реакции и делаю паузу,collections/transurfing-comfort.webp,1,0
+transurfing-comfort-3,comfort,Трансерфинг,помню выбранную картину своей жизни,collections/transurfing-comfort.webp,2,0
+transurfing-comfort-4,comfort,Трансерфинг,"возвращаю внимание к тому, что для меня важно",collections/transurfing-comfort.webp,0,1
+transurfing-comfort-5,comfort,Трансерфинг,записываю свои намерения своими словами,collections/transurfing-comfort.webp,1,1
+transurfing-comfort-6,comfort,Трансерфинг,спокойно выбираю свой следующий шаг,collections/transurfing-comfort.webp,2,1
+transurfing-space-1,space,Трансерфинг,начинаю день с внимания к себе,collections/transurfing-space.webp,0,0
+transurfing-space-2,space,Трансерфинг,замечаю свои реакции и делаю паузу,collections/transurfing-space.webp,1,0
+transurfing-space-3,space,Трансерфинг,помню выбранную картину своей жизни,collections/transurfing-space.webp,2,0
+transurfing-space-4,space,Трансерфинг,"возвращаю внимание к тому, что для меня важно",collections/transurfing-space.webp,0,1
+transurfing-space-5,space,Трансерфинг,записываю свои намерения своими словами,collections/transurfing-space.webp,1,1
+transurfing-space-6,space,Трансерфинг,спокойно выбираю свой следующий шаг,collections/transurfing-space.webp,2,1
+transurfing-scale-1,scale,Трансерфинг,начинаю день с внимания к себе,collections/transurfing-scale.webp,0,0
+transurfing-scale-2,scale,Трансерфинг,замечаю свои реакции и делаю паузу,collections/transurfing-scale.webp,1,0
+transurfing-scale-3,scale,Трансерфинг,помню выбранную картину своей жизни,collections/transurfing-scale.webp,2,0
+transurfing-scale-4,scale,Трансерфинг,"возвращаю внимание к тому, что для меня важно",collections/transurfing-scale.webp,0,1
+transurfing-scale-5,scale,Трансерфинг,записываю свои намерения своими словами,collections/transurfing-scale.webp,1,1
+transurfing-scale-6,scale,Трансерфинг,спокойно выбираю свой следующий шаг,collections/transurfing-scale.webp,2,1
+learning-comfort-1,comfort,Саморазвитие,с интересом читаю и узнаю новое,collections/learning-comfort.webp,0,0
+learning-comfort-2,comfort,Саморазвитие,практикую язык в удобном для себя ритме,collections/learning-comfort.webp,1,0
+learning-comfort-3,comfort,Саморазвитие,"выбираю обучение, которое мне нужно",collections/learning-comfort.webp,2,0
+learning-comfort-4,comfort,Саморазвитие,применяю новые знания на практике,collections/learning-comfort.webp,0,1
+learning-comfort-5,comfort,Саморазвитие,расширяю свой кругозор,collections/learning-comfort.webp,1,1
+learning-comfort-6,comfort,Саморазвитие,свободнее общаюсь и узнаю разные точки зрения,collections/learning-comfort.webp,2,1
+learning-space-1,space,Саморазвитие,с интересом читаю и узнаю новое,collections/learning-space.webp,0,0
+learning-space-2,space,Саморазвитие,практикую язык в удобном для себя ритме,collections/learning-space.webp,1,0
+learning-space-3,space,Саморазвитие,"выбираю обучение, которое мне нужно",collections/learning-space.webp,2,0
+learning-space-4,space,Саморазвитие,применяю новые знания на практике,collections/learning-space.webp,0,1
+learning-space-5,space,Саморазвитие,расширяю свой кругозор,collections/learning-space.webp,1,1
+learning-space-6,space,Саморазвитие,свободнее общаюсь и узнаю разные точки зрения,collections/learning-space.webp,2,1
+learning-scale-1,scale,Саморазвитие,с интересом читаю и узнаю новое,collections/learning-scale.webp,0,0
+learning-scale-2,scale,Саморазвитие,практикую язык в удобном для себя ритме,collections/learning-scale.webp,1,0
+learning-scale-3,scale,Саморазвитие,"выбираю обучение, которое мне нужно",collections/learning-scale.webp,2,0
+learning-scale-4,scale,Саморазвитие,применяю новые знания на практике,collections/learning-scale.webp,0,1
+learning-scale-5,scale,Саморазвитие,расширяю свой кругозор,collections/learning-scale.webp,1,1
+learning-scale-6,scale,Саморазвитие,свободнее общаюсь и узнаю разные точки зрения,collections/learning-scale.webp,2,1
+strength-comfort-1,comfort,Личная сила,ясно и спокойно выражаю свои мысли,collections/strength-comfort.webp,0,0
+strength-comfort-2,comfort,Личная сила,уверенно делюсь своими идеями,collections/strength-comfort.webp,1,0
+strength-comfort-3,comfort,Личная сила,признаю сделанное и позволяю себе отдых,collections/strength-comfort.webp,2,0
+strength-comfort-4,comfort,Личная сила,чувствую опору в себе,collections/strength-comfort.webp,0,1
+strength-comfort-5,comfort,Личная сила,сосредоточенно решаю важные для меня задачи,collections/strength-comfort.webp,1,1
+strength-comfort-6,comfort,Личная сила,принимаю решения с уважением к себе,collections/strength-comfort.webp,2,1
+strength-space-1,space,Личная сила,ясно и спокойно выражаю свои мысли,collections/strength-space.webp,0,0
+strength-space-2,space,Личная сила,уверенно делюсь своими идеями,collections/strength-space.webp,1,0
+strength-space-3,space,Личная сила,признаю сделанное и позволяю себе отдых,collections/strength-space.webp,2,0
+strength-space-4,space,Личная сила,чувствую опору в себе,collections/strength-space.webp,0,1
+strength-space-5,space,Личная сила,сосредоточенно решаю важные для меня задачи,collections/strength-space.webp,1,1
+strength-space-6,space,Личная сила,принимаю решения с уважением к себе,collections/strength-space.webp,2,1
+strength-scale-1,scale,Личная сила,ясно и спокойно выражаю свои мысли,collections/strength-scale.webp,0,0
+strength-scale-2,scale,Личная сила,уверенно делюсь своими идеями,collections/strength-scale.webp,1,0
+strength-scale-3,scale,Личная сила,признаю сделанное и позволяю себе отдых,collections/strength-scale.webp,2,0
+strength-scale-4,scale,Личная сила,чувствую опору в себе,collections/strength-scale.webp,0,1
+strength-scale-5,scale,Личная сила,сосредоточенно решаю важные для меня задачи,collections/strength-scale.webp,1,1
+strength-scale-6,scale,Личная сила,принимаю решения с уважением к себе,collections/strength-scale.webp,2,1
+creativity-comfort-1,comfort,Творчество,даю своим идеям форму и цвет,collections/creativity-comfort.webp,0,0
+creativity-comfort-2,comfort,Творчество,с удовольствием создаю вещи своими руками,collections/creativity-comfort.webp,1,0
+creativity-comfort-3,comfort,Творчество,оставляю в своей жизни место музыке,collections/creativity-comfort.webp,2,0
+creativity-comfort-4,comfort,Творчество,замечаю красоту в обычных моментах,collections/creativity-comfort.webp,0,1
+creativity-comfort-5,comfort,Творчество,пробую разные решения для своего замысла,collections/creativity-comfort.webp,1,1
+creativity-comfort-6,comfort,Творчество,"делюсь тем, что создаю",collections/creativity-comfort.webp,2,1
+creativity-space-1,space,Творчество,даю своим идеям форму и цвет,collections/creativity-space.webp,0,0
+creativity-space-2,space,Творчество,с удовольствием создаю вещи своими руками,collections/creativity-space.webp,1,0
+creativity-space-3,space,Творчество,оставляю в своей жизни место музыке,collections/creativity-space.webp,2,0
+creativity-space-4,space,Творчество,замечаю красоту в обычных моментах,collections/creativity-space.webp,0,1
+creativity-space-5,space,Творчество,пробую разные решения для своего замысла,collections/creativity-space.webp,1,1
+creativity-space-6,space,Творчество,"делюсь тем, что создаю",collections/creativity-space.webp,2,1
+creativity-scale-1,scale,Творчество,даю своим идеям форму и цвет,collections/creativity-scale.webp,0,0
+creativity-scale-2,scale,Творчество,с удовольствием создаю вещи своими руками,collections/creativity-scale.webp,1,0
+creativity-scale-3,scale,Творчество,оставляю в своей жизни место музыке,collections/creativity-scale.webp,2,0
+creativity-scale-4,scale,Творчество,замечаю красоту в обычных моментах,collections/creativity-scale.webp,0,1
+creativity-scale-5,scale,Творчество,пробую разные решения для своего замысла,collections/creativity-scale.webp,1,1
+creativity-scale-6,scale,Творчество,"делюсь тем, что создаю",collections/creativity-scale.webp,2,1
+wealth-comfort-1,comfort,Достаток,спокойно планирую свои расходы,collections/wealth-comfort.webp,0,0
+wealth-comfort-2,comfort,Достаток,получаю достойную отдачу за свой труд,collections/wealth-comfort.webp,1,0
+wealth-comfort-3,comfort,Достаток,выбираю удобный для меня способ передвижения,collections/wealth-comfort.webp,2,0
+wealth-comfort-4,comfort,Достаток,обеспечиваю себе подходящий повседневный комфорт,collections/wealth-comfort.webp,0,1
+wealth-comfort-5,comfort,Достаток,направляю часть средств на важные цели,collections/wealth-comfort.webp,1,1
+wealth-comfort-6,comfort,Достаток,В моей жизни есть место свободному времени,collections/wealth-comfort.webp,2,1
+wealth-space-1,space,Достаток,спокойно планирую свои расходы,collections/wealth-space.webp,0,0
+wealth-space-2,space,Достаток,получаю достойную отдачу за свой труд,collections/wealth-space.webp,1,0
+wealth-space-3,space,Достаток,выбираю удобный для меня способ передвижения,collections/wealth-space.webp,2,0
+wealth-space-4,space,Достаток,обеспечиваю себе подходящий повседневный комфорт,collections/wealth-space.webp,0,1
+wealth-space-5,space,Достаток,направляю часть средств на важные цели,collections/wealth-space.webp,1,1
+wealth-space-6,space,Достаток,В моей жизни есть место свободному времени,collections/wealth-space.webp,2,1
+wealth-scale-1,scale,Достаток,спокойно планирую свои расходы,collections/wealth-scale.webp,0,0
+wealth-scale-2,scale,Достаток,получаю достойную отдачу за свой труд,collections/wealth-scale.webp,1,0
+wealth-scale-3,scale,Достаток,выбираю удобный для меня способ передвижения,collections/wealth-scale.webp,2,0
+wealth-scale-4,scale,Достаток,обеспечиваю себе подходящий повседневный комфорт,collections/wealth-scale.webp,0,1
+wealth-scale-5,scale,Достаток,направляю часть средств на важные цели,collections/wealth-scale.webp,1,1
+wealth-scale-6,scale,Достаток,В моей жизни есть место свободному времени,collections/wealth-scale.webp,2,1
+bonuses-comfort-1,comfort,Бонусы жизни,наслаждаюсь красивыми выходными,collections/bonuses-comfort.webp,0,0
+bonuses-comfort-2,comfort,Бонусы жизни,отдыхаю у воды и никуда не спешу,collections/bonuses-comfort.webp,1,0
+bonuses-comfort-3,comfort,Бонусы жизни,открываю новые места с удовольствием,collections/bonuses-comfort.webp,2,0
+bonuses-comfort-4,comfort,Бонусы жизни,нахожу время на любимые занятия,collections/bonuses-comfort.webp,0,1
+bonuses-comfort-5,comfort,Бонусы жизни,разделяю радость с близкими людьми,collections/bonuses-comfort.webp,1,1
+bonuses-comfort-6,comfort,Бонусы жизни,замечаю приятные моменты своего дня,collections/bonuses-comfort.webp,2,1
+bonuses-space-1,space,Бонусы жизни,наслаждаюсь красивыми выходными,collections/bonuses-space.webp,0,0
+bonuses-space-2,space,Бонусы жизни,отдыхаю у воды и никуда не спешу,collections/bonuses-space.webp,1,0
+bonuses-space-3,space,Бонусы жизни,открываю новые места с удовольствием,collections/bonuses-space.webp,2,0
+bonuses-space-4,space,Бонусы жизни,нахожу время на любимые занятия,collections/bonuses-space.webp,0,1
+bonuses-space-5,space,Бонусы жизни,разделяю радость с близкими людьми,collections/bonuses-space.webp,1,1
+bonuses-space-6,space,Бонусы жизни,замечаю приятные моменты своего дня,collections/bonuses-space.webp,2,1
+bonuses-scale-1,scale,Бонусы жизни,наслаждаюсь красивыми выходными,collections/bonuses-scale.webp,0,0
+bonuses-scale-2,scale,Бонусы жизни,отдыхаю у воды и никуда не спешу,collections/bonuses-scale.webp,1,0
+bonuses-scale-3,scale,Бонусы жизни,открываю новые места с удовольствием,collections/bonuses-scale.webp,2,0
+bonuses-scale-4,scale,Бонусы жизни,нахожу время на любимые занятия,collections/bonuses-scale.webp,0,1
+bonuses-scale-5,scale,Бонусы жизни,разделяю радость с близкими людьми,collections/bonuses-scale.webp,1,1
+bonuses-scale-6,scale,Бонусы жизни,замечаю приятные моменты своего дня,collections/bonuses-scale.webp,2,1
