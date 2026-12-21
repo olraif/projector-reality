@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#fff9f0"><title>Проектор моей реальности</title><script src="vendor/jszip.min.js"></script></head><body>
+<div id="book-projector" >
+  <div class="bp-phone"><header><div><div class="bp-brand">Проектор<span>✧</span></div><small>моей реальности</small></div><button type="button" class="bp-settings-button cursor-interaction" aria-label="Настройки" aria-expanded="false" aria-controls="bp-settings"><span aria-hidden="true">⚙</span></button></header>
+    <section id="bp-settings" hidden><button type="button" class="bp-link" data-settings-back>← Назад</button>
+    <details class="bp-audio-panel" open><summary>Мои аудиокниги <span data-audio-count>0 файлов</span></summary>
+      <label for="bp-audio-files">Подключить свои MP3</label><input id="bp-audio-files" type="file" accept="audio/mpeg,.mp3" multiple>
+      <p class="bp-muted">У вас уже могут быть свои аудиокниги и лекции — сохранённые на телефоне или полученные из доступных вам источников. Добавляйте MP3, которые вы вправе использовать, слушайте и возвращайтесь к своим слайдам.</p>
+      <p class="bp-muted" data-audio-empty>Пока ни одной записи.</p>
+      <div data-audio-library hidden><label for="bp-audio-choice">Что слушаем</label><select id="bp-audio-choice"></select><button type="button" class="bp-link" data-bind hidden>Включить исходные таймкоды для этой записи</button><p class="bp-muted" data-audio-binding hidden>Исходные таймкоды выключены. Для другой версии записи назначьте моменты у примеров вручную.</p><audio controls preload="metadata" aria-label="Плеер моей аудиокниги"></audio><label for="bp-audio-speed">Скорость прослушивания</label><select id="bp-audio-speed"><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></div>
+      
+    </details>
+    <details class="bp-audio-panel bp-project-collection" open><summary>Аудиопояснения</summary>
+      <p>Пояснения к слайдам, декларациям и констатациям включаются в нужном разделе.</p>
+      <p class="bp-muted">Личные аудиоматериалы можно подключить с телефона. Они сохраняются на устройстве.</p>
+      <label for="bp-project-audio">Загрузить аудиопакет</label><input id="bp-project-audio" type="file" accept="audio/mpeg,.mp3,application/zip,.zip">
+      <p class="bp-muted" data-project-audio-status>Добавьте пакет ZIP — примеры свяжутся с аудио автоматически. Можно также добавить обычный MP3.</p>
+      <p class="bp-muted">Пакет ZIP открывается прямо здесь, без распаковки. Для обычного MP3 моменты у примеров можно назначить вручную.</p>
+    </details></section>
+    <main></main><nav class="bp-bottom" aria-label="Разделы приложения"><button data-page="slides">Слайды</button><button data-page="day">Мой день</button><button data-page="calendar">Календарь</button></nav><div class="bp-live" aria-live="polite"></div></div>
+</div>
+<style>
+#book-projector{color-scheme:light;--bp-bg:#faf6fe;--bp-paper:#fff;--bp-ink:#382744;--bp-muted:#776579;--bp-purple:#8445bb;--bp-on:#fff;--bp-pink:#e4d5f0;--bp-yellow:#ede2f7;--bp-green:#ded0f1;--bp-lilac:#e8d9fa;--bp-line:#e9dfe9;font-family:Arial,sans-serif;color:var(--bp-ink);padding:18px 0}
+#book-projector *{box-sizing:border-box}#book-projector button,#book-projector input,#book-projector textarea,#book-projector select{font:inherit;color:inherit}#book-projector button{min-height:44px;border:0}#book-projector .bp-preview{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 18px;padding-right:75px}#book-projector .bp-preview button{background:var(--bp-paper);border:1px solid var(--bp-line);border-radius:12px;padding:8px 13px;font-size:12px}#book-projector .bp-preview button[aria-pressed=true]{background:var(--bp-purple);color:var(--bp-on);border-color:var(--bp-purple)}#book-projector .bp-phone{max-width:410px;margin:auto;background:var(--bp-bg);border:1px solid var(--bp-line);border-radius:28px;overflow:hidden}#book-projector header{padding:23px 22px 17px;display:flex;justify-content:space-between;align-items:center;gap:14px}#book-projector .bp-brand{font:25px Georgia,serif;letter-spacing:-.6px}#book-projector .bp-brand span{color:var(--bp-purple);margin-left:5px}#book-projector header small{font-size:11px;line-height:1.5;text-align:right;max-width:95px;color:var(--bp-muted)}#book-projector main{padding:10px 20px 24px}#book-projector h2{font:32px/1.15 Georgia,serif;margin:0 0 10px;letter-spacing:-.6px}#book-projector h3{font:21px/1.25 Georgia,serif;margin:0}#book-projector p{font-size:14px;line-height:1.65;margin:10px 0}#book-projector .bp-muted{font-size:12px;color:var(--bp-muted);line-height:1.6}#book-projector .bp-kicker{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--bp-purple);margin:0 0 11px}#book-projector .bp-hero{background:var(--bp-lilac);border-radius:22px;padding:22px;margin-bottom:21px}#book-projector .bp-hero.rose{background:var(--bp-pink)}#book-projector .bp-hero.gold{background:var(--bp-yellow)}#book-projector .bp-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}#book-projector .bp-topic{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;border-radius:17px;padding:16px 13px;background:var(--bp-paper);min-height:114px;border-top:5px solid var(--bp-lilac)}#book-projector .bp-topic:nth-child(3n+2){border-top-color:var(--bp-pink)}#book-projector .bp-topic:nth-child(3n){border-top-color:var(--bp-green)}#book-projector .bp-topic strong{font:19px/1.25 Georgia,serif;overflow-wrap:anywhere}#book-projector .bp-topic small{font-size:11px;color:var(--bp-muted);margin-top:12px}#book-projector .bp-primary{background:var(--bp-purple);color:var(--bp-on);padding:13px 17px;border-radius:13px;width:100%;margin-top:14px;font-size:14px}#book-projector .bp-secondary{background:var(--bp-paper);border:1px solid var(--bp-line);padding:10px 13px;border-radius:12px;font-size:12px}#book-projector .bp-link{background:transparent;color:var(--bp-purple);padding:5px 0;font-size:12px;text-align:left}#book-projector .bp-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}#book-projector label{display:block;margin:16px 0 8px;font-size:12px}#book-projector textarea,#book-projector select,#book-projector input[type=text]{width:100%;min-width:0;border:1px solid var(--bp-line);background:var(--bp-paper);border-radius:14px;padding:13px;font-size:16px;line-height:1.65}#book-projector textarea{min-height:170px;resize:vertical}#book-projector .bp-writing{background:var(--bp-pink)}#book-projector .bp-writing.gold{background:var(--bp-yellow)}#book-projector .bp-sheet{background:var(--bp-paper);padding:17px;border-radius:5px 18px 5px 5px;margin:13px 0;border-top:4px solid var(--bp-pink)}#book-projector .bp-sheet.gold{border-top-color:var(--bp-yellow)}#book-projector .bp-sheet p{white-space:pre-wrap;overflow-wrap:anywhere}#book-projector .bp-tag{font-size:11px;color:var(--bp-muted)}#book-projector details{font-size:12px;line-height:1.65;margin:15px 0;color:var(--bp-muted)}#book-projector summary{min-height:44px;padding:11px 0}#book-projector .bp-original{white-space:pre-wrap;font-size:12px;line-height:1.7;color:var(--bp-ink)}#book-projector .bp-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bp-paper);border-top:1px solid var(--bp-line);padding:9px;gap:5px}#book-projector .bp-bottom button{background:transparent;border-radius:12px;font-size:11px}#book-projector .bp-bottom button[aria-current=page]{background:var(--bp-lilac)}#book-projector .bp-live{font-size:11px;line-height:1.5;padding:5px 18px 12px;background:var(--bp-paper);color:var(--bp-muted)}#book-projector .bp-month-head{margin:22px 0 15px}#book-projector .bp-week,#book-projector .bp-month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}#book-projector .bp-week{text-align:center;font-size:11px;color:var(--bp-muted);margin-bottom:7px}#book-projector .bp-date{min-width:0;min-height:44px;background:var(--bp-paper);border-radius:11px;padding:6px 1px;font-size:12px;position:relative}#book-projector .bp-date[aria-pressed=true]{background:var(--bp-purple);color:var(--bp-on)}#book-projector .bp-date .bp-dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--bp-purple);margin:3px auto 0}#book-projector .bp-date[aria-pressed=true] .bp-dot{background:var(--bp-on)}#book-projector .bp-picture{display:block;max-width:100%;max-height:220px;object-fit:cover;border-radius:16px;margin:15px 0}#book-projector input[type=file]{width:100%;font-size:12px}#book-projector .bp-empty{font-size:13px;color:var(--bp-muted);padding:20px 0;line-height:1.7}#book-projector .bp-choices{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}#book-projector .bp-choices button{background:var(--bp-paper);border-radius:12px;padding:10px 12px;font-size:12px}#book-projector .bp-choices button[aria-pressed=true]{background:var(--bp-lilac)}
+@media(max-width:390px){#book-projector .bp-preview{padding-right:0}#book-projector main{padding:8px 15px 22px}#book-projector .bp-topic{padding:13px 10px}#book-projector .bp-topic strong{font-size:17px}}
+#book-projector .bp-audio-panel{margin:0 20px 14px;padding:0 15px 13px;background:var(--bp-green);border-radius:17px;color:var(--bp-ink)}
+#book-projector .bp-audio-panel>summary{font-size:14px;line-height:1.5;padding:13px 0}
+#book-projector .bp-audio-panel>summary span{font-size:11px;color:var(--bp-muted);margin-left:8px}
+#book-projector .bp-audio-panel audio{display:block;width:100%;min-width:0;margin:14px 0}
+#book-projector .bp-audio-panel label{margin-top:10px}
+#book-projector .bp-audio-panel input{max-width:100%}
+#book-projector .bp-listen{display:block;background:var(--bp-lilac);color:var(--bp-ink);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:12px}
+#book-projector .bp-settings-button{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--bp-lilac);color:var(--bp-purple);flex-shrink:0}
+#book-projector .bp-settings-button svg{width:23px;height:23px}
+#book-projector header small{display:block;text-align:left;max-width:none;margin-top:4px}
+#book-projector #bp-settings{padding:0 20px 22px}
+#book-projector #bp-settings .bp-audio-panel{margin:20px 0 0}
+#book-projector [hidden]{display:none!important}
+#book-projector .bp-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:17px 0}
+#book-projector .bp-photo-tile{min-width:0;background:var(--bp-paper);border-radius:15px;overflow:hidden}
+#book-projector .bp-photo-tile>button:first-child{display:block;width:100%;background:transparent;padding:0}
+#book-projector .bp-photo-tile img{display:block;width:100%;height:135px;object-fit:cover}
+#book-projector .bp-photo-tile .bp-link{display:block;padding:5px 11px;width:100%}
+#book-projector .bp-photo-empty{padding:24px 18px;border:1px dashed var(--bp-purple);border-radius:20px;background:var(--bp-lilac);margin:18px 0;text-align:center}
+#book-projector .bp-visual-image{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:19px;margin:16px 0;background:var(--bp-paper)}
+#book-projector .bp-visual-text{font:21px/1.6 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:22px 0}
+#book-projector .bp-topic-photo{display:block;width:100%;height:100px;object-fit:cover;border-radius:9px;margin-bottom:12px}
+</style>
+<script type="application/json" id="bp-source-data">[{"topic": "Дом", "time": "00:57:35", "stage": "slide", "text": "Я живу в просторном доме рядом с лесом. В гостиной — камин и большие окна. В саду цветут кустарники. Здесь мне спокойно и уютно."}, {"topic": "Дом", "time": "00:57:35", "stage": "declaration", "text": "Я выбираю подходящий район и планировку. Нахожу качественные материалы и надёжных специалистов."}, {"topic": "Дом", "time": "00:57:35", "stage": "observation", "text": "Сегодня нашла подходящий дом с большими окнами рядом с лесом. Договорилась о просмотре."}, {"topic": "Семья", "time": "01:01:26", "stage": "slide", "text": "Мы с близкими живём дружно. Вечером собираемся за столом, разговариваем и смеёмся. По выходным гуляем вместе."}, {"topic": "Семья", "time": "01:01:26", "stage": "declaration", "text": "Я создаю тёплую атмосферу в семье. Внимательно слушаю близких и нахожу время для общения."}, {"topic": "Семья", "time": "01:01:26", "stage": "observation", "text": "Сегодня мы спокойно поговорили за ужином и вместе выбрали место для воскресной прогулки."}, {"topic": "Моё дело / миссия", "time": "01:04:14", "stage": "slide", "text": "Я занимаюсь интересным мне делом. Мой проект приносит людям пользу. Я вижу результат своей работы и получаю достойную оплату."}, {"topic": "Моё дело / миссия", "time": "01:04:14", "stage": "declaration", "text": "Я создаю полезный людям проект. Работаю профессионально и с душой. Находятся удачные решения."}, {"topic": "Моё дело / миссия", "time": "01:04:14", "stage": "observation", "text": "Сегодня заказчица написала, что моя работа помогла ей решить задачу. Мы согласовали следующий этап."}, {"topic": "Предназначение / поиск", "time": "01:07:41", "stage": "slide", "text": "Я нашла направление, которое меня увлекает. Мне интересно узнавать новое, воплощать идеи и приносить пользу людям."}, {"topic": "Предназначение / поиск", "time": "01:07:41", "stage": "declaration", "text": "Я расширяю кругозор и пробую новые занятия. Замечаю, что вызывает живой интерес. Выбираю подходящее мне дело."}, {"topic": "Предназначение / поиск", "time": "01:07:41", "stage": "observation", "text": "Сегодня попробовала новое занятие и увлеклась. После него захотелось продолжить и узнать больше."}, {"topic": "Здоровье", "time": "01:09:30", "stage": "slide", "text": "Я просыпаюсь отдохнувшей. В моём дне есть прогулки, подходящая мне еда и спокойный отдых. Мне приятно двигаться."}, {"topic": "Здоровье", "time": "01:09:30", "stage": "declaration", "text": "Я забочусь о самочувствии. Выбираю подходящий мне режим и даю себе время на движение и отдых."}, {"topic": "Здоровье", "time": "01:09:30", "stage": "observation", "text": "Сегодня выспалась и после прогулки чувствовала себя бодрее. Вовремя делала перерывы."}, {"topic": "Внешний вид", "time": "01:12:48", "stage": "slide", "text": "Я смотрю в зеркало и нравлюсь себе. У меня свой стиль, ухоженный вид и уверенная осанка. Мне удобно и красиво в моей одежде."}, {"topic": "Внешний вид", "time": "01:12:48", "stage": "declaration", "text": "Я с удовольствием забочусь о внешности. Подбираю одежду и уход, которые подходят мне."}, {"topic": "Внешний вид", "time": "01:12:48", "stage": "observation", "text": "Сегодня собрала образ, в котором чувствовала себя уверенно. Мне понравилось моё отражение."}, {"topic": "Трансерфинг", "time": "00:53:19", "stage": "slide", "text": "Я помню, какую жизнь выбираю. Замечаю свои реакции и возвращаю внимание к важному для меня. Действую осознанно."}, {"topic": "Трансерфинг", "time": "00:53:19", "stage": "declaration", "text": "Я возвращаю внимание к своей целевой картине. Выбираю отношение к происходящему и замечаю возможности."}, {"topic": "Трансерфинг", "time": "00:53:19", "stage": "observation", "text": "Сегодня заметила тревогу из-за чужого мнения. Остановилась, вспомнила своё намерение и спокойно продолжила дело."}, {"topic": "Саморазвитие", "time": "01:14:47", "stage": "slide", "text": "Я свободно общаюсь на иностранном языке. В путешествии поддерживаю беседу, понимаю собеседника и читаю книги в оригинале."}, {"topic": "Саморазвитие", "time": "01:14:47", "stage": "declaration", "text": "Я каждый день уделяю время иностранному языку. Читаю, слушаю и практикуюсь с интересом."}, {"topic": "Саморазвитие", "time": "01:14:47", "stage": "observation", "text": "Сегодня прочитала несколько страниц почти без словаря. В разговоре использовала новую фразу."}, {"topic": "Личная сила", "time": "01:17:41", "stage": "slide", "text": "Я ясно выражаю свои мысли. В сложной задаче вижу суть, предлагаю решение и уверенно объясняю свою позицию."}, {"topic": "Личная сила", "time": "01:17:41", "stage": "declaration", "text": "Я развиваю ясность мысли и уверенность. Внимательно слушаю, точно формулирую идеи и последовательно решаю задачи."}, {"topic": "Личная сила", "time": "01:17:41", "stage": "observation", "text": "Сегодня на встрече спокойно объяснила идею и ответила на вопросы. Мы договорились о следующем шаге."}, {"topic": "Творчество", "time": "01:22:02", "stage": "slide", "text": "Я создаю работы, которыми довольна. У меня есть место для идей и экспериментов. Люди пользуются тем, что я создаю."}, {"topic": "Творчество", "time": "01:22:02", "stage": "declaration", "text": "Я даю своим идеям воплощение. Пробую новые решения и создаю работы, которые приносят пользу людям."}, {"topic": "Творчество", "time": "01:22:02", "stage": "observation", "text": "Сегодня нашла удачное решение для проекта. Попробовала его и увидела, что результат стал выразительнее."}, {"topic": "Достаток", "time": "01:25:30", "stage": "slide", "text": "Мой доход позволяет спокойно оплачивать расходы, отдыхать и откладывать на важные цели. Мой труд востребован."}, {"topic": "Достаток", "time": "01:25:30", "stage": "declaration", "text": "Я создаю ценность своим трудом и принимаю достойную оплату. Замечаю подходящие заказы и обсуждаю условия работы."}, {"topic": "Достаток", "time": "01:25:30", "stage": "observation", "text": "Сегодня получила оплату за завершённую работу. Часть суммы отложила на свою цель."}, {"topic": "Бонусы жизни", "time": "01:28:27", "stage": "slide", "text": "Я отдыхаю у моря. Утром гуляю по берегу, днём читаю на террасе, вечером ужинаю с красивым видом. У меня есть время на отдых."}, {"topic": "Бонусы жизни", "time": "01:28:27", "stage": "declaration", "text": "Я оставляю в жизни место отдыху и впечатлениям. Выбираю путешествие, которое мне нравится."}, {"topic": "Бонусы жизни", "time": "01:28:27", "stage": "observation", "text": "Сегодня нашла подходящее место для отпуска у моря и согласовала даты поездки."}]</script>
+<script>
+(()=>{
+const root=document.getElementById('book-projector'),main=root.querySelector('main'),live=root.querySelector('.bp-live');
+const sources=JSON.parse(document.getElementById('bp-source-data').textContent);
+const topics=['Дом','Семья','Моё дело / миссия','Предназначение / поиск','Здоровье','Внешний вид','Трансерфинг','Саморазвитие','Личная сила','Творчество','Достаток','Бонусы жизни'];
+const bank=[
+['Дом','00:59:04','Изучаю варианты своего дома, выбираю подходящие материалы и решения. Нахожу специалистов, которым доверяю.'],
+['Семья','01:02:23','Проявляю любовь и внимание к близким. Создаю отношения, в которых нам хорошо вместе.'],
+['Семья','01:02:53','Я открыта взаимной любви. Встречаю человека, с которым нам хорошо вдвоём.'],
+['Моё дело / миссия','01:04:14','Занимаюсь своим делом профессионально и с душой. Мой труд нужен людям и достойно ценится.'],
+['Моё дело / миссия','01:05:44','Создаю проект, который приносит людям реальную пользу. Мне нравится то, что я создаю.'],
+['Моё дело / миссия','01:06:42','Работаю легко, увлечённо и эффективно. Получаю удовольствие от своего дела.'],
+['Предназначение / поиск','01:08:07','Расширяю кругозор, знакомлюсь с новым. Замечаю то, к чему откликается душа. Нахожу своё направление.'],
+['Здоровье','01:10:56','Забочусь о себе. Выбираю подходящий мне режим сна, питания и движения. Уделяю время отдыху.'],
+['Внешний вид','01:13:19','Я выгляжу ухоженно и привлекательно. Выбираю свой стиль и с удовольствием забочусь о внешности.'],
+['Трансерфинг','00:53:19','Осознанно возвращаю внимание к своей целевой картине. Помню, какую реальность выбираю.'],
+['Саморазвитие','01:15:47','Каждый день уделяю время тому, чему хочу научиться. Занимаюсь с интересом и удовольствием.'],
+['Лёгкость и праздник','01:17:12','Выбираю жить легко и радостно. Нахожу удовольствие в делах и оставляю место празднику.'],
+['Личная сила','01:17:41','Развиваю ясность мысли, осознанность и творческий потенциал. Уверенно решаю свои задачи.'],
+['Личная сила','01:19:10','Развиваю свои способности. Учусь ясно видеть, понимать, мыслить и выражать свои мысли.'],
+['Личная сила','01:20:07','Проявляю искренний интерес к людям. Внимательно слушаю и приношу в общение тепло и радость.'],
+['Творчество','01:22:30','Создаю свои лучшие работы. Мои идеи находят воплощение и приносят людям пользу.'],
+['Достаток','01:25:30','Мой труд востребован и достойно оплачивается. Мой достаток даёт мне свободу жить и творить.'],
+['Бонусы жизни','01:28:27','Создаю в своей жизни пространство для путешествий, отдыха и любимых занятий.'],
+['Единая линия','01:30:55','Соединяю свою цель, миссию и движение. Развиваю способности, приношу пользу и принимаю достойную отдачу. В моей жизни есть лёгкость, радость и достаток.']
+].map(([topic,time,text])=>({topic,time,text}));
+function localDate(){const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');}
+const own={},images={},records=[];let viewing=false,pictureIndex=0;let page='slides',topic=null,chosen=0,date=localDate(),cal=localDate(),month=new Date().getMonth(),year=new Date().getFullYear(),filter='Все темы',observationTopic='Дом';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nice=d=>new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
+const say=t=>live.textContent=t;
+function go(p){page=p;topic=null;viewing=false;say('');render();main.scrollTop=0;}
+function render(){main.dataset.screen=page;root.querySelectorAll('[data-page]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.page===page));if(b.closest('.bp-bottom')){if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}});if(page==='slides')slides();if(page==='declarations')declarations();if(page==='observations')observations();if(page==='day')day();if(page==='calendar')calendar();root.querySelectorAll('button').forEach(b=>{b.type=b.type||'button';b.classList.add('cursor-interaction');});}
+function original(t){
+ const stage=page==='slides'?'slide':page==='observations'?'observation':'declaration';
+ const label={slide:'Пример слайда',declaration:'Пример декларации',observation:'Пример констатации'}[stage];
+ const rows=sources.map((x,i)=>({...x,index:i})).filter(x=>x.topic===t&&x.stage===stage);
+ return rows.length?`<details class="bp-example" open><summary>${label}</summary>${rows.map(x=>`<div class="bp-original"><p>${esc(x.text)}</p><button type="button" class="bp-secondary" data-copy-source="${x.index}">Вставить пример</button><p class="bp-muted">${stage==='observation'?'Замечайте подтверждения выбранной картины. Если изменений пока нет, можно повторить декларацию. Темы можно смешивать.':'Измените детали под себя.'}</p><button type="button" class="bp-link" data-listen="${x.index}">Послушать пояснение</button><button type="button" class="bp-link" data-link-audio="${x.index}">Привязать к моменту в плеере</button></div>`).join('')}</details>`:'';
+}
+function fitTopicLabels(){main.querySelectorAll('.bp-topic strong').forEach(label=>{let size=18;label.style.fontSize=size+'px';if(!label.clientWidth)return;while(size>13&&label.scrollWidth>label.clientWidth+1){size-=0.5;label.style.fontSize=size+'px';}});}
+if(window.ResizeObserver)new ResizeObserver(fitTopicLabels).observe(main);
+function slides(){if(topic){slideEditor();return;}
+main.innerHTML=`<div class="bp-hero bp-hero-illustrated"><img class="bp-brand-art" src="art/projector-hero.png" alt="" aria-hidden="true"></div><div class="bp-grid">${topics.map((t,i)=>`<button class="bp-topic" data-topic="${i}" aria-label="${esc(t)}"><strong>${t.split(' / ').map(line=>`<span class="bp-topic-line">${esc(line)}</span>`).join(' ')}</strong></button>`).join('')}</div>`;if(window.requestAnimationFrame)requestAnimationFrame(fitTopicLabels);main.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>{topic=topics[+b.dataset.topic];slides();main.scrollTop=0;});}
+function declarations(){const item=bank[chosen];main.innerHTML=`<div class="bp-hero rose"><div class="bp-kicker">Этап 2 · моё намерение</div><h2>Декларации</h2></div><label for="bp-filter">Тема примеров</label><select id="bp-filter">${['Все темы',...new Set(bank.map(x=>x.topic))].map(t=>`<option ${filter===t?'selected':''}>${esc(t)}</option>`).join('')}</select><label for="bp-template">Заготовка</label><select id="bp-template">${bank.map((x,i)=>filter==='Все темы'||filter===x.topic?`<option value="${i}" ${chosen===i?'selected':''}>${esc(x.topic)} · ${x.time}</option>`:'').join('')}</select><p class="bp-muted">Заготовка по книге · можно редактировать</p><label for="bp-declaration">Моя формулировка · ${nice(date)}</label><textarea class="bp-writing" id="bp-declaration">${esc(drafts['d:'+date+':'+chosen]??item.text)}</textarea>${original(item.topic)}<button class="bp-primary" data-save>Добавить декларацию в мой день</button><button class="bp-link" data-blank>Написать с чистого листа</button>`;
+main.querySelector('#bp-filter').onchange=e=>{filter=e.target.value;chosen=Math.max(0,bank.findIndex(x=>filter==='Все темы'||x.topic===filter));declarations();};main.querySelector('#bp-template').onchange=e=>{chosen=+e.target.value;declarations();};main.querySelector('[data-blank]').onclick=()=>{main.querySelector('textarea').value='';drafts['d:'+date+':'+chosen]='';queueSave();main.querySelector('textarea').focus();};main.querySelector('[data-save]').onclick=()=>{const text=main.querySelector('textarea').value.trim();if(!text){say('Добавьте свою формулировку.');return;}records.push({date,type:'Декларация',text,topic:item.topic});delete drafts['d:'+date+':'+chosen];go('day');say('Декларация добавлена.');};}
+function observations(){
+ main.innerHTML=`<div class="bp-hero gold"><div class="bp-kicker">Этап 3 · замечаю движение</div><h2>Констатации</h2></div><p class="bp-muted">${nice(date)}</p><label for="bp-observation-topic">Тема примера</label><select id="bp-observation-topic">${topics.map(t=>`<option ${t===observationTopic?'selected':''}>${esc(t)}</option>`).join('')}</select>${original(observationTopic)}<label for="bp-observation">Моя констатация</label><textarea class="bp-writing gold" id="bp-observation" placeholder="Подтверждения, наблюдения или повтор намерения…">${esc(drafts['o:'+date]||'')}</textarea><button class="bp-primary" data-save>Сохранить констатацию</button><button class="bp-link" data-declare>Перейти к декларациям →</button>`;
+ main.querySelector('#bp-observation-topic').onchange=e=>{const value=main.querySelector('textarea').value;observationTopic=e.target.value;observations();main.querySelector('textarea').value=value;};
+ main.querySelector('[data-declare]').onclick=()=>go('declarations');
+ main.querySelector('[data-save]').onclick=()=>{const text=main.querySelector('textarea').value.trim();if(!text){say('Сначала добавьте запись.');return;}records.push({date,type:'Констатация',text});delete drafts['o:'+date];go('day');say('Констатация сохранена.');};
+}
+function slideEditor(){
+ const list=images[topic]||[];
+ if(viewing){pictureIndex=Math.min(pictureIndex,Math.max(0,list.length-1));main.innerHTML=`<button type="button" class="bp-link" data-return>← К моему слайду</button><div class="bp-kicker">Моя визуализация</div><h2>${esc(topic)}</h2>${list.length?`<img class="bp-visual-image" src="${esc(list[pictureIndex])}" alt="Моя визуализация: ${esc(topic)}">${list.length>1?`<div class="bp-row"><button type="button" class="bp-secondary" data-picture-prev>← Назад</button><span class="bp-muted">${pictureIndex+1} из ${list.length}</span><button type="button" class="bp-secondary" data-picture-next>Далее →</button></div>`:''}`:''}<div class="bp-visual-text">${esc(own[topic]||'')}</div>`;main.querySelector('[data-return]').onclick=()=>{viewing=false;slideEditor();};const next=main.querySelector('[data-picture-next]');if(next){next.onclick=()=>{pictureIndex=(pictureIndex+1)%list.length;slideEditor();};main.querySelector('[data-picture-prev]').onclick=()=>{pictureIndex=(pictureIndex+list.length-1)%list.length;slideEditor();};}return;}
+ main.innerHTML=`<button type="button" class="bp-link" data-back>← Все темы</button><div class="bp-kicker">Этап 1 · мой слайд</div><h2>${esc(topic)}</h2><p class="bp-muted">Соберите картину желаемой жизни из своих изображений и слов.</p>${list.length?`<div class="bp-board">${list.map((src,i)=>`<div class="bp-photo-tile"><button type="button" data-view="${i}" aria-label="Открыть изображение ${i+1}"><img src="${esc(src)}" alt="Образ ${i+1} по теме ${esc(topic)}"></button><button type="button" class="bp-link" data-remove="${i}">Убрать</button></div>`).join('')}</div>`:'<div class="bp-photo-empty"><h3>Место для ваших образов</h3><p class="bp-muted">Выберите изображения, которые помогают представить вашу желаемую жизнь в этой теме.</p></div>'}<label for="bp-photo">Добавить картинки · до 6 в подборке</label><input id="bp-photo" type="file" accept="image/png,image/jpeg,image/webp" multiple><p class="bp-muted">Выберите сохранённые изображения с телефона. Каждое — до 5 МБ.</p><label for="bp-slide">Как я вижу свою жизнь</label><textarea id="bp-slide" placeholder="Опишите желаемую картину от своего лица…">${esc(own[topic]||'')}</textarea><button type="button" class="bp-primary" data-save>Сохранить мой слайд</button><button type="button" class="bp-secondary" data-visualize style="width:100%;margin-top:10px">Открыть для визуализации</button>${original(topic)}`;
+ const saveDraft=()=>own[topic]=main.querySelector('textarea').value;
+ main.querySelector('[data-back]').onclick=()=>{saveDraft();topic=null;slides();main.scrollTop=0;};main.querySelector('[data-save]').onclick=()=>{saveDraft();say('Слайд сохранён.');};
+ const view=i=>{saveDraft();pictureIndex=i;viewing=true;slideEditor();};main.querySelector('[data-visualize]').onclick=()=>{if(!list.length&&!main.querySelector('textarea').value.trim()){say('Добавьте картинку или текст своего слайда.');return;}view(0);};main.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(+b.dataset.view));main.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{saveDraft();images[topic].splice(+b.dataset.remove,1);slideEditor();});
+ main.querySelector('#bp-photo').onchange=async e=>{saveDraft();const targetTopic=topic,files=[...e.target.files],existing=images[targetTopic]||[],remaining=6-existing.length;let rejected=0;const accepted=files.filter(f=>{const valid=['image/png','image/jpeg','image/webp'].includes(f.type)&&f.size<=5242880;if(!valid)rejected++;return valid;}).slice(0,Math.max(0,remaining));const loaded=await Promise.all(accepted.map(f=>new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>resolve(null);reader.readAsDataURL(f);})));images[targetTopic]=[...existing,...loaded.filter(Boolean)].slice(0,6);queueSave();if(topic===targetTopic&&page==='slides'&&!viewing)slideEditor();say(rejected?'Некоторые файлы не подходят. Используйте PNG, JPEG или WebP до 5 МБ.':files.length>remaining?'В подборке можно оставить до 6 картинок.':'Картинки добавлены.');};
+}
+function entries(d){return records.filter(r=>r.date===d).map(r=>`<article class="bp-sheet ${r.type==='Констатация'?'gold':''}"><span class="bp-tag">${r.type}${r.topic?' · '+esc(r.topic):''}</span><p>${esc(r.text)}</p></article>`).join('');}
+function day(){main.innerHTML=`<div class="bp-hero"><div class="bp-kicker">${nice(date)}</div><h2>Моё кино<br>на сегодня</h2><p>Декларирую намерения.<br>Констатирую движение.</p></div><div class="bp-choices"><button data-write="declarations">+ Декларация</button><button data-write="observations">+ Констатация</button></div>${entries(date)||'<div class="bp-empty">Пока нет ваших записей. Начните с примера декларации или своей формулировки.</div>'}`;main.querySelectorAll('[data-write]').forEach(b=>b.onclick=()=>go(b.dataset.write));}
+function calendar(){const start=(new Date(Date.UTC(year,month,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(year,month+1,0)).getUTCDate();const label=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(year,month,1)));main.innerHTML=`<div class="bp-kicker">История моих записей</div><p class="bp-muted">Вернуться к своим мыслеформам за любой день.</p><div class="bp-row bp-month-head"><button class="bp-secondary" data-prev aria-label="Предыдущий месяц">‹</button><h3>${label}</h3><button class="bp-secondary" data-next aria-label="Следующий месяц">›</button></div><div class="bp-week">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<span>'+x+'</span>').join('')}</div><div class="bp-month">${'<span></span>'.repeat(start)}${Array.from({length:n},(_,i)=>{const d=year+'-'+String(month+1).padStart(2,'0')+'-'+String(i+1).padStart(2,'0'),has=records.some(r=>r.date===d);return `<button class="bp-date" data-date="${d}" aria-pressed="${cal===d}" aria-label="${nice(d)}${has?', есть записи':''}">${i+1}${has?'<span class="bp-dot"></span>':''}</button>`;}).join('')}</div><p class="bp-muted">Точка под датой — есть ваши записи.</p><div class="bp-row"><h3>${nice(cal)}</h3><button class="bp-link" data-open>Открыть день →</button></div>${entries(cal)||'<div class="bp-empty">За этот день записей пока нет.</div>'}`;main.querySelector('[data-prev]').onclick=()=>{if(--month<0){month=11;year--;}calendar();};main.querySelector('[data-next]').onclick=()=>{if(++month>11){month=0;year++;}calendar();};main.querySelectorAll('[data-date]').forEach(b=>b.onclick=()=>{cal=b.dataset.date;calendar();});main.querySelector('[data-open]').onclick=()=>{date=cal;go('day');};}
+const audio=root.querySelector('audio'),audioPanel=root.querySelector('.bp-audio-panel'),fileInput=root.querySelector('#bp-audio-files'),audioChoice=root.querySelector('#bp-audio-choice'),speed=root.querySelector('#bp-audio-speed');
+const settings=root.querySelector('#bp-settings'),gear=root.querySelector('.bp-settings-button'),bottom=root.querySelector('.bp-bottom');
+function showSettings(open){settings.hidden=!open;main.hidden=open;bottom.hidden=open;gear.setAttribute('aria-expanded',String(open));if(open)root.querySelector('[data-settings-back]').focus();else gear.focus();}
+gear.onclick=()=>showSettings(settings.hidden);
+root.querySelector('[data-settings-back]').onclick=()=>showSettings(false);
+root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!settings.hidden)showSettings(false);});
+
+const library=[],audioLinks={};let audioIndex=-1,boundIndex=-1,pendingSeek=null,legacyEnabled=false,projectAudioKey=null,projectExamples=[];
+function loadAudio(index){if(audioIndex>=0)library[audioIndex].position=audio.currentTime||0;audioIndex=index;audioChoice.value=String(index);pendingSeek=library[index].position||0;audio.src=library[index].url;audio.playbackRate=+speed.value;}
+function seekReady(){if(pendingSeek===null)return;const target=pendingSeek;pendingSeek=null;if(Number.isFinite(audio.duration)&&target>=audio.duration){say('Этот таймкод находится за пределами выбранного файла. Проверьте версию записи.');return false;}audio.currentTime=target;return true;}
+audio.addEventListener('loadedmetadata',seekReady);
+audio.addEventListener('timeupdate',()=>{if(audioIndex>=0)library[audioIndex].position=audio.currentTime;});
+audio.addEventListener('error',()=>{say('Не удалось воспроизвести файл. Попробуйте другую MP3-запись.');});
+speed.onchange=()=>{audio.playbackRate=+speed.value;};audioChoice.onchange=()=>loadAudio(+audioChoice.value);
+async function readProjectPackage(file){
+ if(file.size>80*1024*1024)throw new Error('Пакет слишком большой. Максимум — 80 МБ.');
+ const zip=await JSZip.loadAsync(await file.arrayBuffer());
+ const members=Object.values(zip.files).filter(x=>!x.dir);
+ if(members.length>20||members.reduce((n,x)=>n+(x._data?.uncompressedSize||0),0)>100*1024*1024)throw new Error('Слишком большой размер содержимого пакета.');
+ const table=Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+ const checked=item=>new Promise((resolve,reject)=>{
+  const chunks=[];let size=0,crc=0xffffffff,failed=false;
+  const stream=item.internalStream('uint8array');
+  stream.on('data',chunk=>{size+=chunk.length;if(size>item._data.uncompressedSize){failed=true;stream.pause();reject(new Error('Размер содержимого не совпадает с описанием пакета.'));return;}for(const b of chunk)crc=table[(crc^b)&255]^(crc>>>8);chunks.push(chunk);});
+  stream.on('error',reject);
+  stream.on('end',()=>{if(failed)return;if(size!==item._data.uncompressedSize||((crc^0xffffffff)>>>0)!==(item._data.crc32>>>0)){reject(new Error('Архив повреждён. Скачайте пакет ещё раз.'));return;}const bytes=new Uint8Array(size);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.length;}resolve(bytes);});
+  stream.resume();
+ });
+ const entry=zip.file('projector.json');
+ if(!entry||entry._data.uncompressedSize>2*1024*1024)throw new Error('В архиве нет описания аудиосборника.');
+ const data=JSON.parse(new TextDecoder().decode(await checked(entry)));
+ if(data.schema!=='projector.audio.v1'||typeof data.title!=='string'||!data.audio||!Array.isArray(data.examples))throw new Error('Этот формат пакета не поддерживается.');
+ const a=data.audio;
+ if(typeof a.file!=='string'||!/^audio\/[a-zA-Z0-9_-]+\.mp3$/.test(a.file)||!Number.isFinite(a.duration)||a.duration<=0)throw new Error('Некорректное описание аудиозаписи.');
+ const audioEntry=zip.file(a.file);
+ if(!audioEntry||audioEntry._data.uncompressedSize>70*1024*1024||audioEntry._data.uncompressedSize!==a.size)throw new Error('Аудиозапись отсутствует или повреждена.');
+ const keys=new Set();
+ if(data.examples.length!==36)throw new Error('В сборнике должны быть 36 примеров.');
+ for(const x of data.examples){
+  const k=x.topic+'|'+x.stage;
+  if(!sources.some(s=>exampleKey(s)===k)||keys.has(k)||typeof x.text!=='string'||!x.text.trim()||x.text.length>10000||!Number.isFinite(x.seconds)||x.seconds<0||x.seconds>=a.duration)throw new Error('Некорректная привязка примера.');
+  keys.add(k);
+ }
+ const bytes=await checked(audioEntry);
+ if(globalThis.crypto?.subtle){
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(hash!==a.sha256)throw new Error('Проверка аудиозаписи не пройдена. Скачайте пакет ещё раз.');
+ }
+ return {data,audioFile:new File([bytes],a.file.split('/').pop(),{type:'audio/mpeg'})};
+}
+async function importProjectPackage(file){
+ const input=root.querySelector('#bp-project-audio');input.disabled=true;say('Открываю аудиосборник…');
+ try{
+  if(!appDb)throw new Error('Хранилище недоступно. Закройте и снова откройте приложение.');
+  const {data,audioFile}=await readProjectPackage(file);
+  // Commit audio first. A quota error leaves the current examples and links intact.
+  await new Promise((resolve,reject)=>{const tx=appDb.transaction('audio','readwrite');tx.objectStore('audio').put({name:audioFile.name,size:audioFile.size,file:audioFile},audioFile.name+'|'+audioFile.size);tx.oncomplete=resolve;tx.onerror=()=>reject(new Error('Не удалось сохранить сборник. Проверьте свободное место.'));tx.onabort=()=>reject(new Error('Сохранение сборника отменено.'));});
+  let index=library.findIndex(x=>x.name===audioFile.name&&x.size===audioFile.size);
+  if(index<0){index=library.length;library.push({name:audioFile.name,size:audioFile.size,file:audioFile,url:URL.createObjectURL(audioFile),position:0});}
+  projectAudioKey=audioFileKey(library[index]);
+  projectExamples=data.examples.map(x=>({topic:x.topic,stage:x.stage,text:x.text,seconds:x.seconds}));
+  for(const x of projectExamples){const s=sources.find(s=>exampleKey(s)===exampleKey(x));s.text=x.text;audioLinks[exampleKey(x)]={fileKey:projectAudioKey,seconds:x.seconds};}
+  refreshAudioLibrary();loadAudio(index);audioPanel.open=true;refreshProjectAudio();render();await saveState();
+  say('Аудиосборник загружен. Все 36 примеров связаны с записью.');
+ }catch(error){say(error.message||'Не удалось открыть пакет. Скачайте его ещё раз.');}
+ finally{input.disabled=false;input.value='';}
+}
+
+function refreshProjectAudio(){
+ const item=library.find(x=>audioFileKey(x)===projectAudioKey);
+ root.querySelector('[data-project-audio-status]').textContent=item?'Выбран файл: '+item.name+(projectExamples.length&&projectExamples.every(x=>audioLinks[exampleKey(x)]?.fileKey===projectAudioKey)?' · 36 примеров связаны с аудио.':'. Его можно слушать и связывать с примерами.'):'Добавьте пакет ZIP — примеры свяжутся с аудио автоматически. Можно также добавить обычный MP3.';
+}
+function importAudioFiles(files,forProject=false){
+ let added=0,chosenIndex=-1,rejected=0;
+ for(const f of files){
+  if(!(/\.mp3$/i.test(f.name)||f.type==='audio/mpeg')){rejected++;continue;}
+  let index=library.findIndex(x=>x.name===f.name&&x.size===f.size);
+  if(index<0){const record={name:f.name,size:f.size,url:URL.createObjectURL(f),position:0};library.push(record);storeAudio(f);index=library.length-1;added++;}
+  if(chosenIndex<0)chosenIndex=index;
+ }
+ if(chosenIndex<0){if(rejected)say('Выберите файл MP3.');return;}
+ refreshAudioLibrary();
+ if(forProject){projectAudioKey=audioFileKey(library[chosenIndex]);loadAudio(chosenIndex);audioPanel.open=true;refreshProjectAudio();}
+ else if(audioIndex<0)loadAudio(chosenIndex);else audioChoice.value=String(audioIndex);
+ queueSave();
+ say(forProject?'Запись добавлена в аудиосборник проекта. Моменты у примеров можно назначить вручную.':added?'Добавлено записей: '+added+'. Можно слушать их в плеере.':'Эта запись уже есть в библиотеке.');
+}
+fileInput.onchange=()=>{importAudioFiles([...fileInput.files]);fileInput.value='';};
+root.querySelector('#bp-project-audio').onchange=e=>{const file=e.target.files[0];if(file&&/\.zip$/i.test(file.name)){importProjectPackage(file);return;}importAudioFiles([...e.target.files],true);e.target.value='';};
+
+root.querySelector('[data-bind]').onclick=()=>{if(audioIndex<0)return;boundIndex=audioIndex;legacyEnabled=true;root.querySelector('[data-audio-binding]').textContent='Примеры «Проектора» → '+library[boundIndex].name;say('Включены таймкоды исходной аудиокниги. Если моменты не совпадают, назначайте их вручную.');};
+// Per-example links point to an exact imported file and its selected time.
+const exampleKey=x=>x.topic+'|'+x.stage;
+const audioFileKey=x=>x.name+'|'+x.size;
+function linkExample(index){
+ if(audioIndex<0){showSettings(true);audioPanel.open=true;say('Добавьте MP3 и найдите в плеере начало нужного фрагмента.');fileInput.focus();return;}
+ if(audio.readyState<1||!Number.isFinite(audio.currentTime)){say('Дождитесь загрузки записи в плеере.');return;}
+ const seconds=Math.max(0,audio.currentTime);
+ audioLinks[exampleKey(sources[index])]={fileKey:audioFileKey(library[audioIndex]),seconds};
+ say('Пример связан с выбранной записью: '+Math.floor(seconds/60)+':'+String(Math.floor(seconds%60)).padStart(2,'0')+'.');queueSave();
+}
+function listenExample(index){
+ const source=sources[index],link=audioLinks[exampleKey(source)];let target=-1,seconds=null;
+ showSettings(true);audioPanel.open=true;
+ if(link){target=library.findIndex(x=>audioFileKey(x)===link.fileKey);seconds=link.seconds;if(target<0){say('Связанного файла нет в библиотеке. Добавьте его или назначьте момент заново.');return;}}
+ else if(legacyEnabled&&boundIndex>=0&&library[boundIndex]){target=boundIndex;seconds=source.time.split(':').reduce((s,n)=>s*60+Number(n),0);}
+ else{say('Для этого примера ещё нет аудиопривязки. Выберите запись, найдите начало фрагмента и нажмите «Привязать к моменту в плеере» у примера.');return;}
+ if(audioIndex!==target)loadAudio(target);
+ pendingSeek=seconds;
+ if(audio.readyState<1){say('Запись загружается. После загрузки нажмите воспроизведение в плеере.');return;}
+ if(seekReady()===false)return;
+ const playing=audio.play();if(playing?.catch)playing.catch(()=>say('Нажмите воспроизведение в плеере.'));
+}
+root.addEventListener('click',e=>{
+ const listen=e.target.closest('[data-listen]');if(listen){listenExample(+listen.dataset.listen);return;}
+ const link=e.target.closest('[data-link-audio]');if(link){linkExample(+link.dataset.linkAudio);return;}
+ const copy=e.target.closest('[data-copy-source]');if(!copy)return;
+ const area=main.querySelector('textarea');if(area){area.value=sources[+copy.dataset.copySource].text;area.dispatchEvent(new Event('input',{bubbles:true}));area.focus();say('Пример вставлен. Измените детали под себя.');}
+});
+
+window.addEventListener('pagehide',()=>library.forEach(x=>URL.revokeObjectURL(x.url)),{once:true});
+root.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+// Included inside the application closure by prepare_assets.py.
+let appDb=null,saveTimer=null,saveChain=Promise.resolve();
+function queueSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveState,250);}
+function saveState(){
+ if(!appDb)return Promise.resolve();
+ if(topic&&!viewing&&page==='slides'&&main.querySelector('#bp-slide'))own[topic]=main.querySelector('#bp-slide').value;
+ if(audioIndex>=0&&Number.isFinite(audio.currentTime))library[audioIndex].position=audio.currentTime;
+ const state={own,images,records,chosen,boundIndex,audioIndex,audioLinks,legacyEnabled,projectAudioKey,projectExamples,playbackRate:+speed.value,
+  edition:editionSnapshot(),positions:library.map(x=>({key:x.name+'|'+x.size,position:x.position||0})),drafts};
+ saveChain=saveChain.catch(()=>{}).then(()=>new Promise((resolve,reject)=>{
+  const tx=appDb.transaction('state','readwrite');tx.objectStore('state').put(state,'current');
+  tx.oncomplete=resolve;tx.onerror=()=>{say('Не удалось сохранить изменения. Возможно, на устройстве мало места.');reject(tx.error);};
+ }));
+ return saveChain;
+}
+function storeAudio(file){
+ if(!appDb){say('Хранилище пока недоступно.');return;}
+ const tx=appDb.transaction('audio','readwrite');
+ tx.objectStore('audio').put({name:file.name,size:file.size,file},file.name+'|'+file.size);
+ tx.onerror=()=>say('Не удалось сохранить аудиокнигу. Проверьте свободное место.');
+ tx.oncomplete=()=>queueSave();
+}
+function requestValue(store,key){return new Promise((resolve,reject)=>{const req=appDb.transaction(store,'readonly').objectStore(store).get(key);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function refreshAudioLibrary(){
+ audioChoice.replaceChildren(...library.map((x,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=x.name;return o;}));
+ root.querySelector('[data-audio-count]').textContent='Файлов: '+library.length;
+ root.querySelector('[data-audio-library]').hidden=!library.length;
+ root.querySelector('[data-audio-empty]').hidden=!!library.length;
+ if(legacyEnabled&&boundIndex>=0&&library[boundIndex])root.querySelector('[data-audio-binding]').textContent='Примеры «Проектора» → '+library[boundIndex].name;
+}
+async function initializeStorage(){
+ root.inert=true;
+ try{
+  await new Promise((resolve,reject)=>{const request=indexedDB.open('projector-reality',1);
+   request.onupgradeneeded=()=>{request.result.createObjectStore('state');request.result.createObjectStore('audio');};
+   request.onsuccess=()=>{appDb=request.result;resolve();};request.onerror=()=>reject(request.error);
+  });
+  const state=await requestValue('state','current');
+  if(state){restoreEditionState(state.edition);Object.assign(audioLinks,state.audioLinks||{});legacyEnabled=false;projectAudioKey=state.projectAudioKey||null;projectExamples=Array.isArray(state.projectExamples)?state.projectExamples:[];for(const x of projectExamples){const s=sources.find(s=>exampleKey(s)===exampleKey(x));if(s&&typeof x.text==='string')s.text=x.text;}Object.assign(own,state.own||{});Object.assign(images,state.images||{});records.push(...(state.records||[]));Object.assign(drafts,state.drafts||{});chosen=Math.min(bank.length-1,Math.max(0,state.chosen||0));speed.value=String(state.playbackRate||1);}
+  const audioFiles=await new Promise((resolve,reject)=>{const r=appDb.transaction('audio','readonly').objectStore('audio').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+  // Preserve insertion order from the saved metadata, including the linked source.
+  const order=state?.positions||[];audioFiles.sort((a,b)=>{const ai=order.findIndex(x=>x.key===a.name+'|'+a.size),bi=order.findIndex(x=>x.key===b.name+'|'+b.size);return (ai<0?1e6:ai)-(bi<0?1e6:bi);});
+  audioFiles.forEach(x=>library.push({...x,url:URL.createObjectURL(x.file),position:order.find(p=>p.key===x.name+'|'+x.size)?.position||0}));
+  boundIndex=state&&Number.isInteger(state.boundIndex)&&library[state.boundIndex]?state.boundIndex:-1;
+  refreshAudioLibrary();refreshProjectAudio();if(library.length)loadAudio(state&&library[state.audioIndex]?state.audioIndex:0);
+ }catch(error){say('Сохранение недоступно. Закройте и снова откройте приложение.');}
+ root.inert=false;render();
+}
+const drafts={};
+root.addEventListener('input',e=>{
+ if(e.target.id==='bp-slide'&&topic)own[topic]=e.target.value;
+ if(e.target.id==='bp-declaration')drafts['d:'+date+':'+chosen]=e.target.value;
+ if(e.target.id==='bp-observation')drafts['o:'+date]=e.target.value;
+ queueSave();
+});
+root.addEventListener('click',queueSave);root.addEventListener('change',queueSave);
+audio.addEventListener('timeupdate',queueSave);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveState();});
+window.projectorSave=saveState;
+window.projectorBack=()=>{
+ if(!settings.hidden){showSettings(false);return true;}
+ if(viewing){viewing=false;slideEditor();return true;}
+ if(topic){if(main.querySelector('#bp-slide'))own[topic]=main.querySelector('#bp-slide').value;topic=null;slides();saveState();return true;}
+ if(page!=='slides'){go('slides');return true;}
+ return false;
+};
+// Contextual audio guide. Separate database keeps existing personal state intact.
+let guideDb=null,guideManifest=null,guideFiles=new Map(),guideSeen=new Set(),guideMode='first',guideRoute='',guideQueue=[],guideIndex=0,guideToken=0,guideUrl=null,guideStatus='idle';
+const guideAudio=new Audio();
+function guideTransaction(mode,action){return new Promise((resolve,reject)=>{let tx;try{tx=guideDb.transaction(['files','config'],mode);action(tx);}catch(e){if(tx)tx.abort();reject(e);return;}tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error||new Error('Не удалось сохранить аудиопакет.'));tx.onabort=()=>reject(tx.error||new Error('Сохранение отменено.'));});}
+function guideGet(store,key){return new Promise((resolve,reject)=>{const r=guideDb.transaction(store).objectStore(store).get(key);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+async function initializeGuides(){
+ try{guideDb=await new Promise((resolve,reject)=>{const r=indexedDB.open('projector-audio-guides',1);r.onupgradeneeded=()=>{r.result.createObjectStore('files');r.result.createObjectStore('config');};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+ const config=await guideGet('config','current');if(config){guideManifest=config.manifest;guideSeen=new Set(config.seen||[]);guideMode=['first','always','off'].includes(config.mode)?config.mode:'first';const rows=await new Promise((resolve,reject)=>{const r=guideDb.transaction('files').objectStore('files').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});guideFiles=new Map(rows.map(x=>[x.id,x.blob]));applyGuideTemplates();}
+ refreshGuideSettings();syncGuides();
+ }catch(e){say('Аудиопояснения пока недоступны. Закройте и снова откройте приложение.');}
+}
+function guideConfig(){return {manifest:guideManifest,seen:[...guideSeen],mode:guideMode};}
+function saveGuidePrefs(){if(guideDb&&guideManifest)return guideTransaction('readwrite',tx=>tx.objectStore('config').put(guideConfig(),'current')).catch(()=>say('Не удалось сохранить настройки пояснений.'));return Promise.resolve();}
+function applyGuideTemplates(){if(!guideManifest)return;for(const t of guideManifest.tracks){if(!t.template||!t.topic)continue;const name=guideManifest.topics.find(x=>x.id===t.topic)?.name;const stage=t.stage==='constatation'?'observation':t.stage;const s=sources.find(x=>x.topic===name&&x.stage===stage);if(s)s.text=t.template;}}
+function routeForGuide(){if(main.hidden||viewing)return '';if(page==='slides'&&topic){const id=guideManifest?.topics.find(x=>x.name===topic)?.id;return id?'topic.'+id+'.open':'';}return {day:'day.open',declarations:'day.declaration',observations:'day.constatation',calendar:'calendar.open'}[page]||'';}
+function stopGuides(){guideToken++;guideAudio.pause();guideAudio.onended=null;guideAudio.onerror=null;guideAudio.removeAttribute('src');guideAudio.load();if(guideUrl)URL.revokeObjectURL(guideUrl);guideUrl=null;guideStatus='idle';}
+function pauseGuides(){if(guideStatus==='playing'){guideAudio.pause();guideStatus='paused';drawGuideControls();}}
+window.projectorPauseGuides=pauseGuides;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGuides();});
+audio.addEventListener('play',pauseGuides);
+async function playGuideTrack(){
+ if(guideIndex>=guideQueue.length){guideStatus='done';drawGuideControls();return;}
+ const id=guideQueue[guideIndex],blob=guideFiles.get(id);if(!blob){guideStatus='error';drawGuideControls();return;}
+ const token=++guideToken;guideAudio.pause();if(guideUrl)URL.revokeObjectURL(guideUrl);guideUrl=URL.createObjectURL(blob);guideAudio.src=guideUrl;guideStatus='playing';audio.pause();
+ guideAudio.onended=()=>{if(token!==guideToken)return;guideSeen.add(id);saveGuidePrefs();guideIndex++;playGuideTrack();};
+ guideAudio.onerror=()=>{if(token!==guideToken)return;guideStatus='error';drawGuideControls();};drawGuideControls();
+ try{await guideAudio.play();}catch(e){if(token!==guideToken)return;guideStatus='paused';drawGuideControls();}
+}
+function startGuide(route,manual=false){stopGuides();guideRoute=route;guideQueue=(guideManifest?.routes[route]||[]).filter(id=>manual||guideMode!=='first'||!guideSeen.has(id));guideIndex=0;
+ if(guideQueue.length&&(manual||guideMode!=='off'))playGuideTrack();else {guideStatus='idle';drawGuideControls();}}
+function syncGuides(){if(!guideManifest)return;const route=routeForGuide();if(route!==guideRoute){if(!route){stopGuides();guideRoute='';}else startGuide(route);}drawGuideControls();}
+function drawGuideControls(){
+ main.querySelector('[data-guide-controls]')?.remove();if(!guideManifest||!guideRoute||main.hidden)return;
+ const track=guideManifest.tracks.find(x=>x.id===guideQueue[guideIndex]);const panel=document.createElement('section');panel.dataset.guideControls='';panel.className='bp-guide-controls';
+ const title=document.createElement('p');title.className='bp-muted';title.textContent=guideStatus==='playing'?'Слушаем: '+(track?.title||'Пояснение'):guideStatus==='error'?'Не удалось воспроизвести пояснение. Попробуйте ещё раз.':guideStatus==='paused'?'Пояснение на паузе':'Аудиопояснение к разделу';panel.append(title);
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='bp-secondary';toggle.dataset.guideToggle='';toggle.textContent=guideStatus==='playing'?'Пауза':guideStatus==='paused'?'Продолжить пояснение':'Включить пояснение';toggle.onclick=async()=>{if(guideStatus==='playing'){pauseGuides();return;}if(guideStatus==='paused'){const token=guideToken;audio.pause();guideStatus='playing';drawGuideControls();try{await guideAudio.play();}catch(e){if(token===guideToken){guideStatus='paused';drawGuideControls();}}}else startGuide(guideRoute,true);};panel.append(toggle);
+ const replay=document.createElement('button');replay.type='button';replay.className='bp-link';replay.dataset.guideReplay='';replay.textContent='С начала';replay.style.marginLeft='16px';replay.onclick=()=>startGuide(guideRoute,true);panel.append(replay);main.prepend(panel);
+ main.querySelectorAll('[data-link-audio]').forEach(x=>x.hidden=true);
+}
+function refreshGuideSettings(){const status=root.querySelector('[data-project-audio-status]');if(guideManifest)status.textContent='Загружено пояснений: '+guideManifest.tracks.length+'. Они подключены к разделам приложения.';root.querySelector('#bp-guide-mode').value=guideMode;}
+const modeLabel=document.createElement('label');modeLabel.htmlFor='bp-guide-mode';modeLabel.textContent='Когда включать пояснения';
+const modeSelect=document.createElement('select');modeSelect.id='bp-guide-mode';for(const [value,title] of [['first','При первом открытии'],['always','При каждом открытии'],['off','Только по кнопке']]){const o=document.createElement('option');o.value=value;o.textContent=title;modeSelect.append(o);}root.querySelector('.bp-project-collection').append(modeLabel,modeSelect);
+modeSelect.onchange=()=>{guideMode=modeSelect.value;pauseGuides();saveGuidePrefs();};
+async function readGuidePackage(file){
+ if(file.size>80*1024*1024)throw new Error('Пакет больше 80 МБ.');const zip=await JSZip.loadAsync(await file.arrayBuffer());const entries=Object.values(zip.files).filter(x=>!x.dir);if(entries.length>128||entries.reduce((n,x)=>n+(x._data?.uncompressedSize||0),0)>80*1024*1024)throw new Error('Слишком большой пакет.');
+ const table=Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0;});
+ const checked=(item,limit)=>new Promise((resolve,reject)=>{if(!item||item._data.uncompressedSize>limit){reject(new Error('Файл в пакете отсутствует или слишком большой.'));return;}let count=0,crc=0xffffffff,failed=false;const chunks=[],stream=item.internalStream('uint8array');stream.on('data',chunk=>{count+=chunk.length;if(count>limit||count>item._data.uncompressedSize){failed=true;stream.pause();reject(new Error('Размер файла не совпадает.'));return;}for(const b of chunk)crc=table[(crc^b)&255]^(crc>>>8);chunks.push(chunk);});stream.on('error',reject);stream.on('end',()=>{if(failed)return;if(count!==item._data.uncompressedSize||((crc^0xffffffff)>>>0)!==(item._data.crc32>>>0)){reject(new Error('Архив повреждён.'));return;}const bytes=new Uint8Array(count);let i=0;for(const x of chunks){bytes.set(x,i);i+=x.length;}resolve(bytes);});stream.resume();});
+ if(!zip.file('guide-package.json'))return null;
+ const m=JSON.parse(new TextDecoder().decode(await checked(zip.file('guide-package.json'),2*1024*1024)));
+ if(m.schema!=='projector.audio-guide.v1'||!Array.isArray(m.tracks)||!m.tracks.length||m.tracks.length>120||!Array.isArray(m.topics)||!m.routes||typeof m.routes!=='object')throw new Error('Неподдерживаемый формат руководства.');
+ const ids=new Set(),paths=new Set();for(const t of m.tracks){if(!t||typeof t.id!=='string'||!/^[a-z0-9-]+$/.test(t.id)||ids.has(t.id)||typeof t.title!=='string'||t.title.length>200||!/^audio\/[a-z0-9-]+\.mp3$/.test(t.file)||paths.has(t.file)||!Number.isInteger(t.size_bytes)||t.size_bytes<=0||t.size_bytes>12*1024*1024||!Number.isFinite(t.duration_seconds)||t.duration_seconds<=0||t.duration_seconds>600||!/^[a-f0-9]{64}$/.test(t.sha256)||t.template!=null&&(typeof t.template!=='string'||t.template.length>10000))throw new Error('Некорректное описание трека.');ids.add(t.id);paths.add(t.file);}
+ if(m.topics.length!==topics.length||new Set(m.topics.map(x=>x.id)).size!==topics.length||topics.some(n=>!m.topics.some(x=>x.name===n&&/^[a-z0-9-]+$/.test(x.id))))throw new Error('Темы руководства не совпадают с приложением.');
+ const required=['day.open','day.declaration','day.constatation','calendar.open'];for(const t of m.topics)for(const s of ['open','slide','declaration','constatation'])required.push('topic.'+t.id+'.'+s);for(const r of required)if(!Array.isArray(m.routes[r])||!m.routes[r].length)throw new Error('Не хватает пояснений к разделам.');for(const q of Object.values(m.routes))if(!Array.isArray(q)||q.length>16||q.some(id=>!ids.has(id)))throw new Error('Некорректная привязка трека.');
+ const files=[];for(const t of m.tracks){const bytes=await checked(zip.file(t.file),12*1024*1024);if(bytes.length!==t.size_bytes)throw new Error('Размер аудиозаписи не совпадает.');if(globalThis.crypto?.subtle){const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if(hash!==t.sha256)throw new Error('Аудиозапись повреждена.');}files.push({id:t.id,blob:new Blob([bytes],{type:'audio/mpeg'})});}return {manifest:m,files};
+}
+const legacyImportProjectPackage=importProjectPackage;
+importProjectPackage=async function(file){const input=root.querySelector('#bp-project-audio');input.disabled=true;say('Загружаю аудиопояснения…');
+ try{const result=await readGuidePackage(file);if(!result){await legacyImportProjectPackage(file);applyGuideTemplates();syncGuides();return;}if(!guideDb)throw new Error('Хранилище аудиопояснений недоступно.');await saveState();const same=guideManifest&&JSON.stringify(guideManifest.tracks.map(t=>t.sha256))===JSON.stringify(result.manifest.tracks.map(t=>t.sha256));const seen=same?[...guideSeen]:[];await guideTransaction('readwrite',tx=>{const f=tx.objectStore('files');f.clear();for(const x of result.files)f.put(x,x.id);tx.objectStore('config').put({manifest:result.manifest,seen,mode:guideMode},'current');});stopGuides();guideRoute='';guideManifest=result.manifest;guideFiles=new Map(result.files.map(x=>[x.id,x.blob]));guideSeen=new Set(seen);applyGuideTemplates();render();refreshGuideSettings();say('Загружено пояснений: '+result.files.length+'. Откройте нужный раздел.');
+ }catch(e){say(e.message||'Не удалось загрузить пакет.');}finally{input.disabled=false;input.value='';}};
+const legacyRefreshProjectAudio=refreshProjectAudio;refreshProjectAudio=function(){legacyRefreshProjectAudio();if(guideManifest)refreshGuideSettings();};
+const legacyListenExample=listenExample;listenExample=function(index){if(!guideManifest){legacyListenExample(index);return;}const s=sources[index],id=guideManifest.topics.find(x=>x.name===s.topic)?.id,stage=s.stage==='observation'?'constatation':s.stage;if(id)startGuide('topic.'+id+'.'+stage,true);};
+const legacyShowSettings=showSettings;showSettings=function(open){if(open)pauseGuides();legacyShowSettings(open);if(!open)syncGuides();};
+for(const name of ['slides','slideEditor','day','declarations','observations','calendar']){
+ const originalFn={slides,slideEditor,day,declarations,observations,calendar}[name];const wrapped=function(...args){const result=originalFn(...args);syncGuides();return result;};
+ if(name==='slides')slides=wrapped;else if(name==='slideEditor')slideEditor=wrapped;else if(name==='day')day=wrapped;else if(name==='declarations')declarations=wrapped;else if(name==='observations')observations=wrapped;else calendar=wrapped;
+}
+
+// Local preview of paid access. This build never accepts money or sends email.
+const editionDemoEmail='demo@projector.test',editionDemoCode='246810';
+let editionState={version:1,demoActive:false,demoPurchase:false};
+let editionOrigin={page:'slides',topic:null},editionScreen='overview',editionFlow='buy',editionStep=0,editionCode='',editionBusy=false;
+let builderTopic=topics[0],builderStage='slide',builderStep=0,builderText='',builderPicked=new Set(),builderInsert='append';
+let phraseTopic=topics[0],phraseStage='slide',phraseSearch='';
+const editionPages=new Set(['extension','builder','phrases','gallery','activation']);
+const editionNames={slide:'Слайд',declaration:'Декларация',observation:'Констатация'};
+const editionDetails={
+ 'Дом':['Свет и простор','Уют и спокойствие','Место для близких'],
+ 'Семья':['Тёплое общение','Взаимное уважение','Время вместе'],
+ 'Моё дело / миссия':['Польза людям','Интерес к работе','Достойная отдача'],
+ 'Предназначение / поиск':['Живой интерес','Новые возможности','Своё направление'],
+ 'Здоровье':['Забота о себе','Отдых и движение','Подходящий ритм'],
+ 'Внешний вид':['Свой стиль','Удобство и красота','Бережный уход'],
+ 'Трансерфинг':['Осознанность','Своя цель','Спокойное внимание'],
+ 'Саморазвитие':['Интерес к новому','Практика','Удовольствие от учёбы'],
+ 'Личная сила':['Ясность мысли','Уверенность','Внимание к людям'],
+ 'Творчество':['Свобода идей','Эксперименты','Воплощение замысла'],
+ 'Достаток':['Финансовое спокойствие','Ценность труда','Свобода выбора'],
+ 'Бонусы жизни':['Яркие впечатления','Отдых','Время для себя']
+};
+const editionAdditions={
+ slide:['Мне хорошо в этой картине жизни.','Я замечаю приятные детали вокруг.','Здесь есть место тому, что важно именно мне.'],
+ declaration:['Я выбираю подходящий мне следующий шаг.','Я уделяю этому внимание и время.','Я замечаю возможности и действую в своём темпе.'],
+ observation:['Замечаю, что получилось и что стало яснее.','Записываю важные для меня подтверждения.','Если изменений пока нет, возвращаюсь к своему намерению.']
+};
+function editionSnapshot(){return {...editionState,builder:{topic:builderTopic,stage:builderStage,step:builderStep,text:builderText,picked:[...builderPicked],insert:builderInsert}};}
+function restoreEditionState(data){
+ if(data?.version!==1)return;
+ editionState={version:1,demoActive:data.demoActive===true,demoPurchase:data.demoPurchase===true};
+ const b=data.builder;if(!b)return;
+ if(topics.includes(b.topic))builderTopic=b.topic;
+ if(Object.prototype.hasOwnProperty.call(editionNames,b.stage))builderStage=b.stage;
+ if(Number.isInteger(b.step)&&b.step>=0&&b.step<=2)builderStep=b.step;
+ if(typeof b.text==='string')builderText=b.text;
+ if(Array.isArray(b.picked))builderPicked=new Set(b.picked.filter(i=>Number.isInteger(i)&&i>=0&&i<4));
+ builderInsert=b.insert==='replace'?'replace':'append';
+}
+function editionAllowed(){return editionState.demoActive;}
+function editionNote(){return '<span class="bp-edition-badge">Тестовая сборка · без оплаты</span>';}
+function editionHeader(title,description){return `<button class="bp-link" data-edition-back>← Назад</button>${editionNote()}<h2>${esc(title)}</h2>${description?`<p class="bp-muted">${esc(description)}</p>`:''}`;}
+function editionBindBack(){main.querySelector('[data-edition-back]')?.addEventListener('click',editionBack);}
+function leaveEdition(){const target={...editionOrigin};page=target.page;topic=target.topic;viewing=false;render();main.scrollTop=0;}
+function editionBack(){
+ if(page==='activation'){if(editionStep>0){editionStep--;render();}else {page='extension';render();}return;}
+ if(page==='builder'){if(builderStep>0){builderStep--;render();}else{page='extension';render();}return;}
+ if(page==='phrases'||page==='gallery'){page='extension';render();return;}
+ leaveEdition();
+}
+function openEdition(destination='extension'){
+ if(!editionPages.has(page))editionOrigin={page,topic};
+ if(topic&&page==='slides'&&main.querySelector('#bp-slide'))own[topic]=main.querySelector('#bp-slide').value;
+ queueSave();showSettings(false);pauseGuides();
+ page=destination;topic=null;viewing=false;render();main.scrollTop=0;
+}
+function openEditionFeature(feature){if(!editionAllowed()){page='extension';render();say('Эта возможность входит в расширение. Можно проверить её в деморежиме.');return;}page=feature;render();main.scrollTop=0;}
+function editionStatus(){
+ const status=root.querySelector('[data-edition-status]');if(status)status.textContent=editionAllowed()?'Расширение · демодоступ':'Базовая версия · бесплатно';
+ const settingsStatus=root.querySelector('[data-edition-settings-status]');if(settingsStatus)settingsStatus.textContent=editionAllowed()?'Демонстрационное расширение активно на этом устройстве.':'Свои слайды, изображения, дневник и календарь доступны бесплатно.';
+}
+function editionOverview(){
+ main.innerHTML=editionHeader('Больше возможностей','Собирайте свой проектор из образов и слов, которые подходят именно вам.')+`
+ <div class="bp-edition-summary"><span class="bp-tag">${editionAllowed()?'Демодоступ активен':'Базовая версия — бесплатно'}</span><p>${editionAllowed()?'Можно проверить все готовые инструменты ниже. Деньги не списываются.':'Свои слайды и картинки, декларации, констатации и календарь остаются бесплатными. Встроенных аудиопояснений и готовых фотоколлекций в базе нет.'}</p></div>
+ <h3>В расширении</h3>
+ <div class="bp-edition-features">
+ <button class="bp-edition-card" data-edition-feature="builder"><span class="bp-edition-symbol">✧</span><strong>Собрать свой слайд</strong><small>Выбрать тему, собрать слова и добавить свои детали</small><span>${editionAllowed()?'Открыть →':'В расширении'}</span></button>
+ <button class="bp-edition-card" data-edition-feature="phrases"><span class="bp-edition-symbol">❝</span><strong>Библиотека формулировок</strong><small>36 редактируемых примеров по темам и этапам</small><span>${editionAllowed()?'Выбрать слова →':'В расширении'}</span></button>
+ <button class="bp-edition-card" data-edition-feature="gallery"><span class="bp-edition-symbol">❀</span><strong>Образы и декор</strong><small>Небольшая подборка оформления для проверки библиотеки</small><span>${editionAllowed()?'Посмотреть →':'В расширении'}</span></button></div>
+ <div class="bp-edition-summary"><h3>Разовая покупка</h3><p class="bp-muted">Стоимость определим перед запуском. Покупка будет привязана к почте. В этой сборке настоящая оплата и отправка писем ещё не подключены.</p><button class="bp-primary" disabled>Оплата пока не подключена</button></div>
+ ${editionAllowed()?'<button class="bp-secondary" data-edition-reset>Вернуться к базовой версии</button><p class="bp-muted">Это сброс демодоступа для проверки. Ваши слайды и записи сохранятся.</p>':'<button class="bp-primary" data-edition-demo>Проверить покупку без оплаты</button>'}
+ <button class="bp-link bp-edition-wide" data-edition-restore>Уже покупали? Восстановить доступ</button>
+ <p class="bp-muted">Тестовое восстановление работает только на этом устройстве. Для восстановления на новом телефоне потребуется подключённый сервис аккаунтов.</p>`;
+ editionBindBack();main.querySelectorAll('[data-edition-feature]').forEach(b=>b.onclick=()=>openEditionFeature(b.dataset.editionFeature));
+ main.querySelector('[data-edition-demo]')?.addEventListener('click',()=>startEditionFlow('buy'));
+ main.querySelector('[data-edition-restore]').onclick=()=>startEditionFlow('restore');
+ main.querySelector('[data-edition-reset]')?.addEventListener('click',async()=>{if(editionBusy)return;editionBusy=true;const previous=editionState;editionState={...editionState,demoActive:false};try{await saveState();render();say('Базовая версия включена. Личные записи сохранены.');}catch(e){editionState=previous;say('Не удалось изменить доступ. Попробуйте ещё раз.');}finally{editionBusy=false;}});
+}
+function startEditionFlow(kind){editionFlow=kind;editionStep=0;editionCode='';page='activation';render();main.scrollTop=0;}
+function editionActivation(){
+ const restoring=editionFlow==='restore';
+ main.innerHTML=editionHeader(restoring?'Восстановить доступ':'Открыть расширение','Проверка сценария. Писем и платежей в этой сборке нет.')+`<div class="bp-edition-steps" aria-label="Шаг ${editionStep+1} из ${restoring?2:3}">${Array.from({length:restoring?2:3},(_,i)=>`<span class="${i<=editionStep?'is-current':''}">${i+1}</span>`).join('')}</div>`;
+ if(editionStep===0){main.insertAdjacentHTML('beforeend',`<label for="bp-demo-email">Тестовая почта</label><input id="bp-demo-email" type="email" value="${editionDemoEmail}" readonly><p class="bp-muted">В готовой версии здесь будет ваша почта. Сейчас используется пример; ничего никуда не отправляется.</p><button class="bp-primary" data-demo-next>Продолжить в деморежиме</button>`);main.querySelector('[data-demo-next]').onclick=()=>{editionStep=1;render();};}
+ else if(editionStep===1){main.insertAdjacentHTML('beforeend',`<p>В готовой версии код придёт на почту. Для этого теста введите <strong>${editionDemoCode}</strong>.</p><label for="bp-demo-code">Тестовый код</label><input id="bp-demo-code" inputmode="numeric" autocomplete="off" maxlength="6" value="${esc(editionCode)}" aria-describedby="bp-demo-code-error"><p id="bp-demo-code-error" class="bp-muted" role="status"></p><button class="bp-primary" data-demo-verify>${restoring?'Проверить тестовую покупку':'Подтвердить тестовый код'}</button>`);main.querySelector('#bp-demo-code').oninput=e=>editionCode=e.target.value;main.querySelector('[data-demo-verify]').onclick=()=>{if(editionCode.trim()!==editionDemoCode){main.querySelector('#bp-demo-code-error').textContent='Для проверки введите показанный код: '+editionDemoCode;return;}if(restoring){if(!editionState.demoPurchase){main.querySelector('#bp-demo-code-error').textContent='На этом устройстве ещё нет тестовой покупки. Сначала проверьте сценарий покупки.';return;}activateEditionDemo(true);}else{editionStep=2;render();}};}
+ else {main.insertAdjacentHTML('beforeend',`<div class="bp-edition-summary"><span class="bp-tag">Демонстрация оплаты</span><h3>Конструктор реальности</h3><p>Разовый доступ к готовым инструментам расширения.</p><p><strong>К списанию: 0 ₽</strong></p><p class="bp-muted">Банковская карта не нужна. Покупка и чек не создаются — проверяем только открытие возможностей.</p></div><button class="bp-primary" data-demo-pay>Имитировать успешную покупку</button><button class="bp-link bp-edition-wide" data-demo-cancel>Отменить</button>`);main.querySelector('[data-demo-pay]').onclick=()=>activateEditionDemo(false);main.querySelector('[data-demo-cancel]').onclick=()=>{page='extension';render();say('Тестовая покупка отменена. Доступ не изменён.');};}
+ editionBindBack();
+}
+async function activateEditionDemo(restoring){if(editionBusy)return;editionBusy=true;const button=main.querySelector('[data-demo-pay],[data-demo-verify]');if(button)button.disabled=true;const previous=editionState;editionState={version:1,demoActive:true,demoPurchase:true};try{await saveState();page='extension';render();say(restoring?'Тестовый доступ восстановлен на этом устройстве.':'Демодоступ открыт. Можно проверить конструктор и библиотеки.');}catch(e){editionState=previous;say('Не удалось сохранить доступ. Попробуйте ещё раз.');if(button)button.disabled=false;}finally{editionBusy=false;}}
+function builderOptions(){const source=sources.find(x=>x.topic===builderTopic&&x.stage===builderStage);return [...(source?[source.text]:[]),...editionAdditions[builderStage]];}
+function builderRecompose(){builderText=builderOptions().filter((x,i)=>builderPicked.has(i)).join(' ');}
+function editionBuilder(){
+ if(!editionAllowed()){page='extension';editionOverview();return;}
+ main.innerHTML=editionHeader('Мой конструктор','Выберите подходящие слова и обязательно добавьте свои детали.')+`<div class="bp-edition-steps">${['Тема','Слова','Мой текст'].map((x,i)=>`<span class="${i<=builderStep?'is-current':''}">${i+1} · ${x}</span>`).join('')}</div>`;
+ if(builderStep===0){main.insertAdjacentHTML('beforeend',`<label for="bp-builder-topic">О чём ваша картина?</label><select id="bp-builder-topic">${topics.map(t=>`<option ${t===builderTopic?'selected':''}>${esc(t)}</option>`).join('')}</select><label for="bp-builder-stage">Что собираем?</label><select id="bp-builder-stage">${Object.entries(editionNames).map(([v,n])=>`<option value="${v}" ${v===builderStage?'selected':''}>${n}</option>`).join('')}</select><p class="bp-muted">${editionDetails[builderTopic].map(esc).join(' · ')}</p><button class="bp-primary" data-builder-next>Выбрать слова →</button>`);
+ main.querySelector('#bp-builder-topic').onchange=e=>{builderTopic=e.target.value;builderPicked.clear();builderText='';editionBuilder();};main.querySelector('#bp-builder-stage').onchange=e=>{builderStage=e.target.value;builderPicked.clear();builderText='';};main.querySelector('[data-builder-next]').onclick=()=>{builderStep=1;render();};}
+ else if(builderStep===1){main.insertAdjacentHTML('beforeend',`<p class="bp-muted">${esc(builderTopic)} · ${editionNames[builderStage]}. Можно выбрать несколько фраз.</p><div class="bp-phrase-list">${builderOptions().map((t,i)=>`<button class="bp-phrase-option" aria-pressed="${builderPicked.has(i)}" data-builder-choice="${i}">${esc(t)}</button>`).join('')}</div><p class="bp-muted">Это редактируемые примеры. Оставляйте только то, что подходит вам.</p><button class="bp-primary" data-builder-next>Добавить свои детали →</button>`);main.querySelectorAll('[data-builder-choice]').forEach(b=>b.onclick=()=>{const i=+b.dataset.builderChoice;builderPicked.has(i)?builderPicked.delete(i):builderPicked.add(i);builderRecompose();b.setAttribute('aria-pressed',String(builderPicked.has(i)));});main.querySelector('[data-builder-next]').onclick=()=>{builderStep=2;render();};}
+ else {main.insertAdjacentHTML('beforeend',`<p class="bp-muted">${esc(builderTopic)} · ${editionNames[builderStage]}</p><label for="bp-builder-text">Мой текст</label><textarea id="bp-builder-text" placeholder="Опишите своими словами…">${esc(builderText)}</textarea><label for="bp-builder-insert">Если в разделе уже есть текст</label><select id="bp-builder-insert"><option value="append" ${builderInsert==='append'?'selected':''}>Добавить к моему тексту</option><option value="replace" ${builderInsert==='replace'?'selected':''}>Заменить моим новым текстом</option></select><p class="bp-muted">${builderStage==='slide'?'Изображения в вашем слайде сохранятся.':'Формулировка откроется как черновик. Запись в дневник добавите сами.'}</p><button class="bp-primary" data-builder-insert>Перенести в ${builderStage==='slide'?'мой слайд':'черновик'} →</button>`);main.querySelector('#bp-builder-text').oninput=e=>builderText=e.target.value;main.querySelector('#bp-builder-insert').onchange=e=>builderInsert=e.target.value;main.querySelector('[data-builder-insert]').onclick=insertBuilderText;}
+ editionBindBack();
+}
+async function insertBuilderText(){if(!editionAllowed())return;if(!builderText.trim()){say('Добавьте свой текст.');return;}const text=builderText.trim(),merge=old=>builderInsert==='append'&&old?.trim()?old.trim()+'\n\n'+text:text;
+ const oldOwn=own[builderTopic],oldChosen=chosen,oldObservationTopic=observationTopic;let key,oldDraft;
+ if(builderStage==='slide')own[builderTopic]=merge(oldOwn);
+ else {if(builderStage==='declaration'){chosen=Math.max(0,bank.findIndex(x=>x.topic===builderTopic));key='d:'+date+':'+chosen;}else {observationTopic=builderTopic;key='o:'+date;}oldDraft=drafts[key];drafts[key]=merge(oldDraft);}
+ try{await saveState();if(builderStage==='slide'){page='slides';topic=builderTopic;viewing=false;}else{page=builderStage==='declaration'?'declarations':'observations';topic=null;}render();main.scrollTop=0;say('Текст перенесён. Его можно редактировать.');}catch(e){if(builderStage==='slide'){if(oldOwn===undefined)delete own[builderTopic];else own[builderTopic]=oldOwn;}else{if(oldDraft===undefined)delete drafts[key];else drafts[key]=oldDraft;chosen=oldChosen;observationTopic=oldObservationTopic;}say('Не удалось сохранить текст. Он остаётся в конструкторе.');}
+}
+function editionPhrases(){if(!editionAllowed()){page='extension';editionOverview();return;}
+ main.innerHTML=editionHeader('Подходящие слова','Выберите пример и измените его под себя. Это заготовки, а не обязательные формулы.')+`<label for="bp-phrase-topic">Тема</label><select id="bp-phrase-topic"><option value="">Все темы</option>${topics.map(t=>`<option ${phraseTopic===t?'selected':''}>${esc(t)}</option>`).join('')}</select><label for="bp-phrase-stage">Этап</label><select id="bp-phrase-stage"><option value="">Все этапы</option>${Object.entries(editionNames).map(([s,n])=>`<option value="${s}" ${s===phraseStage?'selected':''}>${n}</option>`).join('')}</select><label for="bp-phrase-search">Найти слова</label><input id="bp-phrase-search" type="search" value="${esc(phraseSearch)}" placeholder="Например: спокойно"><div data-phrase-results></div>`;
+ main.querySelector('#bp-phrase-topic').value=phraseTopic;main.querySelector('#bp-phrase-stage').value=phraseStage;
+ const results=()=>{const rows=sources.map((x,i)=>({...x,i})).filter(x=>(!phraseTopic||x.topic===phraseTopic)&&(!phraseStage||x.stage===phraseStage)&&(!phraseSearch||x.text.toLocaleLowerCase('ru').includes(phraseSearch.toLocaleLowerCase('ru'))));const out=main.querySelector('[data-phrase-results]');out.innerHTML=rows.length?rows.map(x=>`<article class="bp-sheet"><span class="bp-tag">${esc(x.topic)} · ${editionNames[x.stage]}</span><p>${esc(x.text)}</p><button class="bp-secondary" data-use-phrase="${x.i}">Изменить под себя →</button></article>`).join(''):'<p class="bp-empty">Ничего не найдено. Попробуйте другую тему или слово.</p>';out.querySelectorAll('[data-use-phrase]').forEach(b=>b.onclick=()=>{const x=sources[+b.dataset.usePhrase];builderTopic=x.topic;builderStage=x.stage;builderText=x.text;builderPicked.clear();builderStep=2;page='builder';render();});};
+ main.querySelector('#bp-phrase-topic').onchange=e=>{phraseTopic=e.target.value;results();};main.querySelector('#bp-phrase-stage').onchange=e=>{phraseStage=e.target.value;results();};main.querySelector('#bp-phrase-search').oninput=e=>{phraseSearch=e.target.value;results();};results();editionBindBack();
+}
+function editionGallery(){if(!editionAllowed()){page='extension';editionOverview();return;}
+ const items=[{name:'Мой внутренний проектор',file:'art/projector-hero.png'},...['home','family','creativity','wealth'].map((id,i)=>({name:['Дом · цветочный акцент','Семья · цветочный акцент','Творчество · цветочный акцент','Достаток · цветочный акцент'][i],file:'art/flowers/'+id+'.svg'}))];
+ main.innerHTML=editionHeader('Образы и декор','Первые 5 иллюстраций для проверки выбора. Тематические фотографии добавим в будущие коллекции.')+`<label for="bp-gallery-topic">Добавить в тему</label><select id="bp-gallery-topic">${topics.map(t=>`<option ${t===builderTopic?'selected':''}>${esc(t)}</option>`).join('')}</select><div class="bp-gallery-grid">${items.map((x,i)=>`<article class="bp-gallery-card"><img src="${x.file}" alt="${x.name}"><strong>${x.name}</strong><button class="bp-secondary" data-gallery-add="${i}">В мой слайд</button></article>`).join('')}</div><p class="bp-muted">Собственные картинки с телефона по-прежнему можно добавлять бесплатно.</p>`;
+ main.querySelector('#bp-gallery-topic').onchange=e=>builderTopic=e.target.value;
+ main.querySelectorAll('[data-gallery-add]').forEach(b=>b.onclick=async()=>{if(!editionAllowed())return;const old=images[builderTopic]||[],file=items[+b.dataset.galleryAdd].file;if(old.includes(file)){say('Этот образ уже есть в выбранном слайде.');return;}if(old.length>=6){say('В слайде уже 6 изображений. Уберите одно, чтобы добавить новый образ.');return;}images[builderTopic]=[...old,file];try{await saveState();page='slides';topic=builderTopic;viewing=false;render();say('Образ добавлен в ваш слайд.');}catch(e){images[builderTopic]=old;say('Не удалось сохранить образ. Попробуйте ещё раз.');}});editionBindBack();
+}
+const editionSettings=document.createElement('section');editionSettings.className='bp-edition-settings';editionSettings.innerHTML='<h3>Мои возможности</h3><p class="bp-muted" data-edition-settings-status></p><button class="bp-primary" data-open-edition>База и расширение →</button><p class="bp-muted">Версия 0.11 · тест покупки без списаний</p>';settings.prepend(editionSettings);editionSettings.querySelector('[data-open-edition]').onclick=()=>openEdition();
+const editionHeaderRow=document.createElement('div');editionHeaderRow.className='bp-edition-bar';editionHeaderRow.innerHTML='<span data-edition-status>Базовая версия · бесплатно</span><button class="bp-link" data-open-edition>Расширение ✧</button>';root.querySelector('header').after(editionHeaderRow);editionHeaderRow.querySelector('button').onclick=()=>openEdition();
+const editionPreviousRender=render;render=function(){editionPreviousRender();if(editionPages.has(page)){main.dataset.screen=page;if(page==='extension')editionOverview();else if(page==='activation')editionActivation();else if(page==='builder')editionBuilder();else if(page==='phrases')editionPhrases();else editionGallery();syncGuides();}editionStatus();};
+const editionPreviousSlideEditor=slideEditor;slideEditor=function(){editionPreviousSlideEditor();if(!viewing){const button=document.createElement('button');button.type='button';button.className='bp-secondary bp-edition-wide';button.textContent='✧ Собрать текст в конструкторе';button.dataset.openBuilder='';button.onclick=()=>{builderTopic=topic;builderStage='slide';builderStep=0;builderText='';builderPicked.clear();openEdition(editionAllowed()?'builder':'extension');};main.querySelector('[data-visualize]')?.after(button);}};
+const editionPreviousShowSettings=showSettings;showSettings=function(open){editionPreviousShowSettings(open);editionHeaderRow.hidden=open;editionStatus();};
+const editionPreviousBack=window.projectorBack;window.projectorBack=function(){if(settings.hidden&&editionPages.has(page)){editionBack();return true;}return editionPreviousBack();};
+
+// Web backup includes personal writing and images, never demo access or imported audio.
+const webTools=document.createElement('section');webTools.className='bp-web-tools';webTools.innerHTML='<div><strong>Ваше пространство</strong><p>Записи сохраняются в этом браузере. Автоматической синхронизации с Android пока нет.</p></div><div><button class="bp-secondary" data-web-export>Скачать копию записей</button><button class="bp-link" data-web-import-open>Загрузить копию</button><input type="file" accept="application/json,.json" data-web-import hidden></div><div data-web-import-preview hidden></div>';settings.prepend(webTools);
+const webExport=()=>{const file=new Blob([JSON.stringify({schema:'projector.personal-backup.v1',exportedAt:new Date().toISOString(),own,images,records,drafts})],{type:'application/json'});const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download='projector-records-'+localDate()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);say('Резервная копия скачана. Храните её вместе с личными файлами.');};
+webTools.querySelector('[data-web-export]').onclick=async()=>{await saveState();webExport();};
+const webInput=webTools.querySelector('[data-web-import]');webTools.querySelector('[data-web-import-open]').onclick=()=>webInput.click();
+function validateWebBackup(data){
+ if(!data||data.schema!=='projector.personal-backup.v1')throw Error('Это не резервная копия Проектора.');
+ const clean={own:{},images:{},records:[],drafts:{}};
+ const plain=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(!plain(data.own)||!plain(data.images)||!Array.isArray(data.records)||!plain(data.drafts))throw Error('Неверная структура копии.');
+ for(const [key,value] of Object.entries(data.own)){if(!topics.includes(key)||typeof value!=='string'||value.length>100000)throw Error('Некорректный слайд.');clean.own[key]=value;}
+ for(const [key,value] of Object.entries(data.images)){if(!topics.includes(key)||!Array.isArray(value)||value.length>6||value.some(x=>typeof x!=='string'||!(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=\r\n]+$/.test(x)||/^art\/(projector-hero\.png|flowers\/[a-z-]+\.svg)$/.test(x))))throw Error('Некорректные изображения.');clean.images[key]=value;}
+ if(data.records.length>20000)throw Error('Слишком много записей.');
+ for(const x of data.records){if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!['Декларация','Констатация'].includes(x.type)||typeof x.text!=='string'||x.text.length>100000||x.topic!=null&&typeof x.topic!=='string')throw Error('Некорректная запись дня.');const entry={date:x.date,type:x.type,text:x.text};if(x.topic)entry.topic=x.topic;clean.records.push(entry);}
+ for(const [key,value] of Object.entries(data.drafts)){if(!/^(d:\d{4}-\d{2}-\d{2}:\d{1,3}|o:\d{4}-\d{2}-\d{2})$/.test(key)||typeof value!=='string'||value.length>100000)throw Error('Некорректный черновик.');clean.drafts[key]=value;}
+ return clean;
+}
+webInput.onchange=async()=>{const f=webInput.files[0],preview=webTools.querySelector('[data-web-import-preview]');preview.hidden=true;preview.replaceChildren();if(!f)return;try{if(f.size>100*1024*1024)throw Error('Копия больше 100 МБ.');const data=validateWebBackup(JSON.parse(await f.text()));preview.hidden=false;const p=document.createElement('p');p.textContent='В копии слайдов: '+Object.keys(data.own).length+', записей: '+data.records.length+'. Слайды, изображения и черновики совпадающих тем будут заменены; записи дня добавятся без повторов.';const ok=document.createElement('button');ok.className='bp-secondary';ok.textContent='Подтвердить загрузку';const cancel=document.createElement('button');cancel.className='bp-link';cancel.textContent='Отмена';cancel.onclick=()=>{preview.hidden=true;preview.replaceChildren();};preview.append(p,ok,cancel);ok.onclick=async()=>{ok.disabled=true;const previous={own:{...own},images:{...images},records:[...records],drafts:{...drafts}};try{Object.assign(own,data.own);Object.assign(images,data.images);Object.assign(drafts,data.drafts);const seen=new Set(records.map(x=>JSON.stringify([x.date,x.type,x.text,x.topic||''])));for(const x of data.records){const key=JSON.stringify([x.date,x.type,x.text,x.topic||'']);if(!seen.has(key)){records.push(x);seen.add(key);}}await saveState();preview.hidden=true;preview.replaceChildren();render();say('Записи из копии загружены.');}catch(e){for(const [target,old] of [[own,previous.own],[images,previous.images],[drafts,previous.drafts]]){Object.keys(target).forEach(k=>delete target[k]);Object.assign(target,old);}records.splice(0,records.length,...previous.records);ok.disabled=false;say('Не удалось сохранить копию. Ваши прежние данные восстановлены.');}};}catch(e){say(e.message||'Не удалось открыть копию.');}finally{webInput.value='';}};
+const webNotice=document.createElement('p');webNotice.className='bp-web-notice';webNotice.textContent='Записи хранятся в этом браузере · резервная копия — в настройках';root.querySelector('.bp-edition-bar').after(webNotice);
+
+initializeStorage().then(initializeGuides);
+
+})();
+</script>
+
+<style>html,body{margin:0;padding:0;background:#fff9f0;color:#382744;font-family:Arial,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+#book-projector{padding:0;min-height:100dvh}
+#book-projector .bp-phone{max-width:none;border:0;border-radius:0;overflow:visible;padding-bottom:78px}
+#book-projector header{position:sticky;top:0;z-index:5;background:#fff9f0;padding:18px 21px 15px}
+#book-projector .bp-brand{font-size:25px}
+#book-projector .bp-settings-button span{font-size:27px;line-height:1}
+#book-projector main{padding:8px 20px 18px}
+#book-projector .bp-bottom{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #38274408}
+#book-projector .bp-bottom button{font-size:12px;min-height:47px}
+#book-projector .bp-topic{min-height:116px;box-shadow:0 5px 18px #603d7f08}
+#book-projector .bp-hero{position:relative;overflow:hidden;padding-right:60px}
+#book-projector .bp-hero:after{content:"";position:absolute;right:-10px;top:2px;width:100px;height:105px;opacity:.5;transform:rotate(-20deg);background:radial-gradient(ellipse at 50% 28%,#c9a8e7 0 18%,transparent 19%),radial-gradient(ellipse at 28% 50%,#c9a8e7 0 18%,transparent 19%),radial-gradient(ellipse at 72% 50%,#c9a8e7 0 18%,transparent 19%),radial-gradient(ellipse at 50% 72%,#c9a8e7 0 18%,transparent 19%),radial-gradient(circle at 50% 50%,#ffe4a0 0 13%,transparent 14%);pointer-events:none}
+#book-projector .bp-live:empty{display:none}
+#book-projector .bp-live{position:relative;margin:0 20px 8px;padding:9px 12px;border-radius:10px;background:#e8d9fa}
+#book-projector #bp-settings{padding-bottom:30px}
+#book-projector .bp-original{white-space:normal}
+textarea,select,input{scroll-margin:110px 0 100px}
+button{touch-action:manipulation}
+@media(min-width:600px){#book-projector main,#book-projector #bp-settings{max-width:640px;margin:auto}#book-projector .bp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+html,body{background:#faf6fe;color:#382744}
+#book-projector{--bp-bg:#faf6fe;--bp-paper:#fff;--bp-ink:#382744;--bp-muted:#766583;--bp-purple:#8445bb;--bp-lilac:#e8d9fa;--bp-pink:#e4d5f0;--bp-yellow:#ede2f7;--bp-green:#ded0f1;--bp-line:#e7ddec}
+#book-projector header{background:#faf6fe}
+#book-projector .bp-hero-illustrated{padding:0;background:#f5eafa;border-radius:24px}
+#book-projector .bp-hero-illustrated:after{display:none}
+#book-projector .bp-brand-art{display:block;width:100%;height:auto;aspect-ratio:3 / 2;object-fit:cover}
+#book-projector .bp-hero-caption{padding:18px 22px 21px}
+#book-projector .bp-hero-caption .bp-kicker{font-size:10px;letter-spacing:1.2px;margin-bottom:8px}
+#book-projector .bp-hero-caption h2{margin:0;font-size:32px}
+#book-projector .bp-topic{position:relative;overflow:hidden;padding-right:29px;border-top:0;background:#fff;box-shadow:0 4px 20px #603d7f0b;border:1px solid #eee5f4;border-radius:20px}
+#book-projector .bp-topic:after{content:"";position:absolute;right:-8px;bottom:-12px;width:72px;height:88px;background:url('art/floral-sprig.svg') center / contain no-repeat;opacity:.37;pointer-events:none}
+#book-projector .bp-topic:nth-child(3n+2){background:#f5effb}
+#book-projector .bp-topic:nth-child(3n){background:#eee5f8}
+#book-projector .bp-topic strong,#book-projector .bp-topic small,#book-projector .bp-topic-photo{position:relative;z-index:1}
+#book-projector .bp-sheet{background:#fff;border-top-color:#d6bce9;box-shadow:0 4px 16px #603d7f09}
+#book-projector .bp-sheet.gold{border-top-color:#bfa2d5}
+#book-projector .bp-hero:not(.bp-hero-illustrated):after{background:url('art/floral-sprig.svg') center / contain no-repeat;right:0;top:0;opacity:.38}
+#book-projector .bp-example{padding:0 16px 13px;border-radius:18px;background:#f0e7f8;color:#554062}
+#book-projector .bp-example summary{font-size:14px;color:#674284}
+
+/* Quiet botanical layers on the day and calendar pages. */
+#book-projector main{position:relative;isolation:isolate;min-height:calc(100dvh - 185px)}
+#book-projector main[data-screen="day"]:before,
+#book-projector main[data-screen="calendar"]:before,
+#book-projector main[data-screen="day"]:after,
+#book-projector main[data-screen="calendar"]:after{content:"";position:absolute;z-index:-1;pointer-events:none;background:url('art/floral-sprig.svg') center / contain no-repeat}
+#book-projector main[data-screen="day"]:before{width:200px;height:250px;right:-20px;top:180px;opacity:.15;transform:rotate(-18deg)}
+#book-projector main[data-screen="day"]:after{width:170px;height:215px;left:-20px;bottom:6px;opacity:.11;transform:rotate(155deg)}
+#book-projector main[data-screen="calendar"]:before{width:180px;height:225px;right:-20px;top:0;opacity:.13;transform:rotate(12deg)}
+#book-projector main[data-screen="calendar"]:after{width:230px;height:285px;left:-20px;bottom:0;opacity:.12;transform:rotate(160deg)}
+#book-projector .bp-empty{position:relative;background:#ffffffd9;padding:20px 16px;border-radius:18px;margin:12px 0}
+#book-projector .bp-day-entry{background:#fff}
+#book-projector .bp-day{background:#fff}
+body{overflow-x:hidden}
+
+/* Small thematic petal accents; card surfaces retain their lilac palette. */
+#book-projector .bp-topic{justify-content:center;min-height:110px;padding-right:62px}
+#book-projector .bp-topic:after{width:78px;height:94px;right:-5px;bottom:-12px;opacity:.64}
+#book-projector .bp-topic[data-topic="0"]:after{background-image:url('art/flowers/home.svg')}
+#book-projector .bp-topic[data-topic="1"]:after{background-image:url('art/flowers/family.svg')}
+#book-projector .bp-topic[data-topic="2"]:after{background-image:url('art/flowers/mission.svg')}
+#book-projector .bp-topic[data-topic="3"]:after{background-image:url('art/flowers/purpose.svg')}
+#book-projector .bp-topic[data-topic="4"]:after{background-image:url('art/flowers/health.svg')}
+#book-projector .bp-topic[data-topic="5"]:after{background-image:url('art/flowers/appearance.svg')}
+#book-projector .bp-topic[data-topic="6"]:after{background-image:url('art/flowers/transurfing.svg')}
+#book-projector .bp-topic[data-topic="7"]:after{background-image:url('art/flowers/learning.svg')}
+#book-projector .bp-topic[data-topic="8"]:after{background-image:url('art/flowers/strength.svg')}
+#book-projector .bp-topic[data-topic="9"]:after{background-image:url('art/flowers/creativity.svg')}
+#book-projector .bp-topic[data-topic="10"]:after{background-image:url('art/flowers/wealth.svg')}
+#book-projector .bp-topic[data-topic="11"]:after{background-image:url('art/flowers/bonuses.svg')}
+
+/* Stable application shell: header/footer never enter the content scroller. */
+html,body{height:100%;min-height:0;overflow:hidden}
+#book-projector{height:100%;min-height:0;overflow:hidden}
+#book-projector .bp-phone{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;padding-bottom:0;position:relative}
+#book-projector header{position:relative;top:auto;flex:0 0 auto}
+#book-projector main{flex:1 1 0;min-height:0;width:100%;max-width:none;margin:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto;overflow-anchor:none}
+#book-projector .bp-bottom{position:relative;inset:auto;flex:0 0 auto;width:100%;margin:0;z-index:5}
+#book-projector #bp-settings{flex:1 1 0;min-height:0;max-width:none;margin:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#book-projector .bp-live{position:absolute;left:15px;right:15px;bottom:85px;margin:0;z-index:8;pointer-events:none;max-height:90px;overflow:hidden;box-shadow:0 4px 18px #603d7f15}
+#book-projector .bp-topic{padding:17px 13px;min-width:0;min-height:110px;justify-content:center}
+#book-projector .bp-topic strong{font-family:Arial,sans-serif;font-weight:500;font-size:18px;line-height:1.35;overflow-wrap:normal;word-break:normal;hyphens:none;width:100%;min-width:0}
+#book-projector .bp-topic-line{display:block;white-space:nowrap;width:max-content;max-width:none}
+#book-projector .bp-topic:after{opacity:.30;right:-8px;bottom:-17px}
+@media(min-width:600px){#book-projector .bp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#book-projector .bp-project-collection{background:#eee3f8}
+#book-projector .bp-project-collection>summary{font-family:Georgia,serif;font-size:20px;padding:17px 0}
+#book-projector .bp-project-collection p{font-size:13px}
+#book-projector .bp-project-collection button:disabled{background:#ded0ed;color:#695278;opacity:1}
+
+#book-projector .bp-guide-controls{padding:10px 14px;margin:0 0 16px;border-radius:16px;background:var(--bp-paper);border:1px solid var(--bp-line)}
+/* Edition preview: same palette, all content scrolls above the fixed navigation. */
+#book-projector .bp-edition-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px 10px;font-size:11px;color:var(--bp-muted);flex-shrink:0}
+#book-projector .bp-edition-bar button{min-height:36px;font-size:12px}
+#book-projector .bp-edition-badge{display:block;width:fit-content;padding:6px 10px;margin:6px 0 16px;border:1px solid #d5bfe6;border-radius:20px;font-size:11px;color:#70438b;background:#f0e5f8}
+#book-projector .bp-edition-summary{background:#fff;border:1px solid var(--bp-line);border-radius:20px;padding:18px;margin:16px 0}
+#book-projector .bp-edition-features{display:grid;gap:12px;margin:16px 0 24px}
+#book-projector .bp-edition-card{display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px 12px;text-align:left;background:#f0e6f8;border-radius:20px;padding:18px;border:1px solid #e1d0ee}
+#book-projector .bp-edition-symbol{grid-row:span 3;align-self:start;font-size:34px;color:#8952aa}
+#book-projector .bp-edition-card strong{font:20px/1.3 Georgia,serif}
+#book-projector .bp-edition-card small{font-size:12px;line-height:1.55;color:var(--bp-muted)}
+#book-projector .bp-edition-card>span:last-child{font-size:12px;color:#744295}
+#book-projector .bp-edition-wide{display:block;width:100%;margin-top:12px}
+#book-projector .bp-edition-settings{padding:18px;background:#fff;border:1px solid var(--bp-line);border-radius:20px;margin-top:12px}
+#book-projector .bp-edition-steps{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 22px}
+#book-projector .bp-edition-steps span{padding:8px 12px;background:#fff;border:1px solid var(--bp-line);border-radius:20px;font-size:12px}
+#book-projector .bp-edition-steps .is-current{background:#e8d9fa;border-color:#caa8e0;color:#6b3b8c}
+#book-projector .bp-phrase-list{display:grid;gap:10px}
+#book-projector .bp-phrase-option{padding:16px;text-align:left;border:1px solid var(--bp-line);border-radius:17px;background:#fff;line-height:1.6;font-size:14px}
+#book-projector .bp-phrase-option[aria-pressed=true]{background:#e6d5f5;border-color:#a46ac7;box-shadow:inset 4px 0 #9c62c2}
+#book-projector input[type=email],#book-projector input[type=search],#book-projector input[inputmode=numeric]{width:100%;min-width:0;padding:13px;border:1px solid var(--bp-line);border-radius:14px;background:#fff;font-size:16px}
+#book-projector .bp-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+#book-projector .bp-gallery-card{min-width:0;background:#fff;border:1px solid var(--bp-line);border-radius:18px;padding:10px}
+#book-projector .bp-gallery-card img{display:block;width:100%;height:130px;object-fit:contain;background:#f7f1fb;border-radius:12px;margin-bottom:10px}
+#book-projector .bp-gallery-card strong{display:block;font:16px/1.4 Georgia,serif;margin:8px 0;overflow-wrap:normal}
+#book-projector .bp-gallery-card button{width:100%;padding:8px;font-size:12px}
+#book-projector button:disabled{opacity:.55;cursor:default}
+#book-projector main[data-screen=extension] h2,#book-projector main[data-screen=activation] h2,#book-projector main[data-screen=builder] h2,#book-projector main[data-screen=phrases] h2,#book-projector main[data-screen=gallery] h2{font-size:29px;overflow-wrap:normal}
+</style><style>#book-projector{font-size:16px}#book-projector p{font-size:16px}#book-projector label,#book-projector .bp-muted{font-size:14px}#book-projector .bp-link{font-size:14px}#book-projector .bp-tag{font-size:13px}
+#book-projector .bp-web-notice{margin:0;padding:0 20px 10px;font-size:12px;color:var(--bp-muted);flex-shrink:0}
+#book-projector .bp-web-tools{background:white;border:1px solid var(--bp-line);border-radius:20px;padding:20px;margin-top:12px}#book-projector .bp-web-tools p{font-size:14px}#book-projector .bp-web-tools button{margin-right:15px;margin-top:8px}
+button:focus-visible,a:focus-visible{outline:3px solid #aa7ad0;outline-offset:3px}
+@media(min-width:900px){
+body{background:#eee5f6}#book-projector{max-width:1440px;margin:0 auto;border-left:1px solid #e1d3eb;border-right:1px solid #e1d3eb}
+#book-projector .bp-phone{display:grid;grid-template-columns:235px minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);background:#faf6fe}
+#book-projector header{grid-column:1;grid-row:1;padding:30px 24px 18px;align-items:flex-start}#book-projector .bp-brand{font-size:27px}
+#book-projector .bp-edition-bar{grid-column:1;grid-row:2;display:block;padding:0 24px 12px}#book-projector .bp-edition-bar>span{display:block;font-size:13px}#book-projector .bp-edition-bar button{margin-top:8px}
+#book-projector .bp-web-notice{grid-column:1;grid-row:3;padding:0 24px 20px;font-size:12px;line-height:1.6}
+#book-projector .bp-bottom{grid-column:1;grid-row:4;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:8px;padding:15px 20px;background:transparent;border-top:1px solid #e1d3eb;box-shadow:none}
+#book-projector .bp-bottom button{font-size:16px;text-align:left;padding:15px 20px;flex-shrink:0}
+#book-projector main,#book-projector #bp-settings{grid-column:2;grid-row:1 / 5;padding:36px 44px 70px;border-left:1px solid #e1d3eb;height:100%;min-height:0;overflow-y:auto}
+#book-projector main>.bp-hero-illustrated{max-width:100%;height:220px;margin-bottom:26px}#book-projector .bp-brand-art{height:220px;object-fit:cover;object-position:center 43%;aspect-ratio:auto}
+#book-projector .bp-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}#book-projector .bp-topic{min-height:125px;padding:22px}#book-projector .bp-topic strong{font-size:20px}
+#book-projector textarea{min-height:240px;font-size:18px}#book-projector .bp-visual-image{max-height:55vh}#book-projector .bp-edition-features{grid-template-columns:repeat(3,minmax(0,1fr))}#book-projector .bp-edition-card{display:flex;flex-direction:column}#book-projector .bp-edition-symbol{font-size:30px}
+#book-projector .bp-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#book-projector .bp-gallery-card img{height:190px}
+#book-projector .bp-month{gap:8px}#book-projector .bp-date{min-height:65px;font-size:16px}#book-projector .bp-week{font-size:14px}
+#book-projector .bp-live{left:260px;right:30px;bottom:22px;max-width:800px;font-size:14px}
+}
+@media(min-width:1250px){#book-projector .bp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></body></html>

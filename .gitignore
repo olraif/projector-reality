@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+*.jks
+*.keystore
+*.mp3
+*.wav
+projector-records-*.json
